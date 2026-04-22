@@ -1,0 +1,59 @@
+theorem AND_A{
+    const n: Integer;
+    const XOR: fn Bits(n), Bits(n) -> Bits(n);
+
+    instance AND_real_inst = AND_real_A {
+        params {
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    instance AND_ideal_inst = AND_ideal_A {
+        params {
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    assumptions {
+        exp: AND_real_inst ~ AND_ideal_inst
+    }
+
+    gamehops{
+        equivalence AND_real_inst AND_real_inst{
+            VIEWA: {
+                invariant:[
+
+                ]
+
+                lemmas {
+                    same-output: [no-abort]
+                    equal-aborts: []
+                    invariant: [no-abort]
+                }
+            }
+            SETA: {
+                invariant:[
+
+                ]
+
+                lemmas {
+                    same-output: [no-abort]
+                    equal-aborts: []
+                    invariant: [no-abort]
+                }
+            }
+            SETC: {
+                invariant:[ 
+
+                ]   
+                lemmas {
+                    same-output: [no-abort]
+                    equal-aborts: []
+                    invariant: [no-abort]
+                }
+            }
+        } 
+    }
+}  

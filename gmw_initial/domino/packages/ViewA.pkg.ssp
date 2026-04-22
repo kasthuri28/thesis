@@ -1,0 +1,36 @@
+package ViewA{
+    params{
+        n: Integer,
+        XOR: fn Bits(n), Bits(n) -> Bits(n),
+    }
+    
+    import oracles{
+        GETA() -> Bool,
+        GETC() -> Bool,
+    }
+
+    /* Actual view function takes in the input of all the parties and output all the views. But as the adversary only gets the view of dishonest party, that is provided here */
+    /* bC here is used to compute the function AND */
+    /* When each oracle is run the proof is different, two proofs for A and C */
+
+    oracle VIEW() -> (Bits(n), Bits(n), Bool){
+        bA <- invoke GETA();
+        bC <- invoke GETC();
+        
+        /* Randomness for party A */
+        r <-$ Bits(n) sample-name rA;
+        rA <- Some(r);
+
+        rAC <- Unwrap(rA);
+
+        if not bA{
+            r <-$ Bits(n) sample-name rAC;
+            temp <- Some(r);
+        
+            rAC <- XOR(Unwrap(rA), Unwrap(temp));
+        }
+        b <- (bA and bC);
+
+        return (Unwrap(rA), rAC, b);
+    }
+}

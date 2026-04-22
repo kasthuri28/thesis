@@ -1,0 +1,30 @@
+composition AND_real_C{
+    const n: Integer;
+    const XOR: fn Bits(n), Bits(n) -> Bits(n);
+
+     instance set = Set{
+        params{
+            n: n,
+        }
+    }
+    instance view = ViewC{
+        params{
+            n: n,
+            XOR: XOR,
+        }
+    }
+    compose {
+        adversary: {
+            SETA: set,
+            SETC: set,
+            VIEW: view,
+        }
+        view:{
+            GETA: set,
+            GETC: set,
+        }
+    }
+
+}
+
+/* providing set here, how does both the games share the same input variables? */

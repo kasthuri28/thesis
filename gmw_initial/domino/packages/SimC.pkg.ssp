@@ -1,0 +1,31 @@
+package SimC{
+    params{
+        n: Integer,
+        XOR: fn Bits(n), Bits(n) -> Bits(n),
+    }
+    import oracles{
+        GETC() -> Bool,
+        EVAL() -> Bool,
+    }
+
+    oracle VIEW() -> (Bits(n), Bits(n), Bits(n), Bool){
+        bC <- invoke GETC();
+        b <- invoke EVAL();
+
+        r <-$ Bits(n) sample-name rC;
+        rC <- Some(r); 
+
+        r <-$ Bits(n) sample-name rAC;
+        rAC <- Some(r);
+        
+
+        if bC{
+            rBC <- XOR(Unwrap(rAC), Unwrap(rC));
+        } else{
+            r <-$ Bits(n) sample-name rBC;
+            temp <- Some(r);
+            rBC <- XOR(Unwrap(rAC), Unwrap(temp));
+        }
+        return (Unwrap(rC), Unwrap(rAC), rBC, b);
+    }
+}

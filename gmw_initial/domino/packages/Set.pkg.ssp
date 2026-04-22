@@ -1,0 +1,27 @@
+package Set{
+    params{
+        n:Integer /* security parameter */,
+    }
+
+    state{
+        bA: Bool /* input bit for party A */,
+        bC: Bool /* input bit for party C */,
+    }
+
+    oracle SETA(ba: Bool){
+        bA <- ba;
+
+    }
+    oracle SETC(bc: Bool){
+        bC <- bc;
+
+    }
+
+    oracle GETA() -> Bool{
+        return bA;
+    }
+
+    oracle GETC() -> Bool{
+        return bC;
+    }
+}

@@ -1,0 +1,44 @@
+package ViewC{
+    params{
+        n: Integer,
+        XOR: fn Bits(n), Bits(n) -> Bits(n),
+    }
+    
+    import oracles{
+        GETA() -> Bool,
+        GETC() -> Bool,
+    }
+
+    oracle VIEW() -> (Bits(n), Bits(n), Bits(n), Bool){
+        bA <- invoke GETA();
+        bC <- invoke GETC();
+
+        /* Randomness for party A */
+        r <-$ Bits(n) sample-name rA;
+        rA <- Some(r);
+
+        /* Randomness for party C */
+        r <-$ Bits(n) sample-name rC;
+        rC <- Some(r);
+
+        rAC <- Unwrap(rA);
+
+        if not bA{
+            r <-$ Bits(n) sample-name rAC;
+            temp <- Some(r);
+            rAC <- XOR(Unwrap(rA), Unwrap(temp));
+        }
+
+        rBC <-  XOR(rAC, Unwrap(rC));
+
+        if not bC{
+            r <-$ Bits(n) sample-name rBC;
+            temp <- Some(r);
+            rBC <-  XOR(rAC, Unwrap(temp));
+        }
+
+        b <- (bA and bC);
+
+        return (Unwrap(rC),rAC, rBC, b);
+    }
+}

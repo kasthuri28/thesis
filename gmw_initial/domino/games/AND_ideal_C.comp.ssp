@@ -1,0 +1,42 @@
+composition AND_ideal_C{
+    const n: Integer;
+    const XOR: fn Bits(n), Bits(n) -> Bits(n);
+
+    instance set = Set{
+        params{
+            n: n,
+        }
+    }
+
+    instance eval = Eval{
+        params{
+            n: n,
+        }
+    }
+
+/* Indistiguishability between view from real protocol and view from simulator */
+    instance sim = SimC{
+        params{
+            n: n,
+            XOR: XOR,
+        }
+    }
+    compose {
+        adversary: {
+            VIEW: sim,
+            SETA: set,
+            SETC: set,
+        }
+        sim: {
+            EVAL: eval,
+            GETC: set,
+        }
+        eval: {
+            GETA: set,
+            GETC: set,
+        }
+
+
+    }
+
+}

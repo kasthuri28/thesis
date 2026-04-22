@@ -1,0 +1,28 @@
+package SimA{
+    params{
+        n: Integer,
+        XOR: fn Bits(n), Bits(n) -> Bits(n),
+    }
+
+    import oracles{
+        GETA() -> Bool,
+        EVAL() -> Bool,
+    }
+
+    oracle VIEW() -> (Bits(n), Bits(n), Bool){
+        bA <- invoke GETA();
+        b <- invoke EVAL();
+
+        r <-$ Bits(n) sample-name rA;
+        rA <- Some(r);
+
+        if bA{
+            rAC <- Unwrap(rA);
+        } else{
+            r <-$ Bits(n) sample-name rAC;
+            temp <- Some(r);
+            rAC <- XOR(Unwrap(rA), Unwrap(temp));
+        }
+        return (Unwrap(rA), rAC, b);
+    }
+}

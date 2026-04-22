@@ -1,0 +1,18 @@
+package Eval{
+    params{
+        n: Integer,
+    }
+
+    import oracles{
+        GETA() -> Bool,
+        GETC() -> Bool,
+    }
+
+    oracle EVAL() -> Bool{
+        bA <- invoke GETA();
+        bC <- invoke GETC();
+
+        b <- (bA and bC);
+        return b;
+    }
+}
