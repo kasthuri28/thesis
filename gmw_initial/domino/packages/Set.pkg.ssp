@@ -23,5 +23,5 @@ package Set{
 
     oracle GETC() -> Bool{
         return bC;
-    }
+    }  
 }

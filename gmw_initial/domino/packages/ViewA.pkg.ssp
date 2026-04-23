@@ -18,16 +18,16 @@ package ViewA{
         bC <- invoke GETC();
         
         /* Randomness for party A */
-        r <-$ Bits(n) sample-name rA;
+        r <-$ Bits(n) sample-name rA; /* r3 */
         rA <- Some(r);
 
-        rAC <- Unwrap(rA);
-
-        if not bA{
-            r <-$ Bits(n) sample-name rAC;
+        if bA{
+            rAC <- Unwrap(rA);
+        } else{
+            r <-$ Bits(n) sample-name rAC; /* r4 */
             temp <- Some(r);
-        
-            rAC <- XOR(Unwrap(rA), Unwrap(temp));
+    
+            rAC <- XOR(Unwrap(rA), Unwrap(temp)); /* r1 XOR r4 */
         }
         b <- (bA and bC);
 

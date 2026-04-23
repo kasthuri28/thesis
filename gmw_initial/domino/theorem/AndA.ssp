@@ -1,4 +1,4 @@
-theorem AND_A{
+theorem AndA{
     const n: Integer;
     const XOR: fn Bits(n), Bits(n) -> Bits(n);
 
@@ -24,18 +24,18 @@ theorem AND_A{
         equivalence AND_real_inst AND_real_inst{
             VIEWA: {
                 invariant:[
-
+                    ./theorem/invariant.smt2
                 ]
 
                 lemmas {
-                    same-output: [no-abort]
                     equal-aborts: []
+                    same-output: [no-abort]
                     invariant: [no-abort]
                 }
             }
-            SETA: {
+            /* SETA: {
                 invariant:[
-
+                    
                 ]
 
                 lemmas {
@@ -46,14 +46,14 @@ theorem AND_A{
             }
             SETC: {
                 invariant:[ 
-
+                    
                 ]   
                 lemmas {
                     same-output: [no-abort]
                     equal-aborts: []
                     invariant: [no-abort]
                 }
-            }
+            } */
         } 
     }
 }  

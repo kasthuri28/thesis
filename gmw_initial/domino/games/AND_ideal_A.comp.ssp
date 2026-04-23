@@ -30,6 +30,7 @@ composition AND_ideal_A{
         sim: {
             EVAL: eval,
             GETA: set,
+            GETb: eval,
         }
         eval: {
             GETA: set,

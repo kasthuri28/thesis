@@ -7,22 +7,27 @@ package SimA{
     import oracles{
         GETA() -> Bool,
         EVAL() -> Bool,
+        GETb() -> Bool,
     }
 
     oracle VIEW() -> (Bits(n), Bits(n), Bool){
         bA <- invoke GETA();
-        b <- invoke EVAL();
+        invoke EVAL();
 
-        r <-$ Bits(n) sample-name rA;
+        b <- invoke GETb();
+
+        r <-$ Bits(n) sample-name rA; /* r1 */
         rA <- Some(r);
 
         if bA{
             rAC <- Unwrap(rA);
         } else{
-            r <-$ Bits(n) sample-name rAC;
+            r <-$ Bits(n) sample-name rAC; /* r2 */
             temp <- Some(r);
             rAC <- XOR(Unwrap(rA), Unwrap(temp));
         }
         return (Unwrap(rA), rAC, b);
     }
 }
+
+/* (r3,r4) = M(r1,r2)*/
