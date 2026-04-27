@@ -2,7 +2,7 @@ composition ANDidealC{
     const n: Integer;
     const XOR: fn Bits(n), Bits(n) -> Bits(n);
 
-    instance bit = Bits{
+    instance bit = Bit{
         params{
             n: n,
         }

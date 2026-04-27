@@ -35,10 +35,10 @@
     
         (let
             (
-                (bA_ideal (<pkg-state-Bits-bA> (<game-ANDidealA-pkgstate-bit> state-left)))
-                (bA_real (<pkg-state-Bits-bA> (<game-ANDrealA-pkgstate-bit> state-right)))
-                (bC_ideal (<pkg-state-Bits-bC> (<game-ANDidealA-pkgstate-bit> state-left)))
-                (bC_real (<pkg-state-Bits-bC> (<game-ANDrealA-pkgstate-bit> state-right)))
+                (bA_ideal (<pkg-state-Bit-bA> (<game-ANDidealA-pkgstate-bit> state-left)))
+                (bA_real (<pkg-state-Bit-bA> (<game-ANDrealA-pkgstate-bit> state-right)))
+                (bC_ideal (<pkg-state-Bit-bC> (<game-ANDidealA-pkgstate-bit> state-left)))
+                (bC_real (<pkg-state-Bit-bC> (<game-ANDrealA-pkgstate-bit> state-right)))
             )
             (and
                 (= bA_ideal bA_real) 
