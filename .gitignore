@@ -23,3 +23,6 @@ test*
 *.jpg
 *.jpeg
 *.png
+
+#build folder
+_build
