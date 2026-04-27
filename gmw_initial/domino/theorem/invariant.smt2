@@ -24,27 +24,52 @@
         )
     )
 )
+
+(define-fun randomness-mapping-SETA
+    (
+        (old-ctr-left Int)
+        (old-ctr-right Int)
+        (sample-left SampleId)
+        (sample-right SampleId)
+        (ctr-left Int)
+        (ctr-right Int)
+    )
+    Bool
+    false
+)
+
+
+(define-fun randomness-mapping-SETC
+    (
+        (old-ctr-left Int)
+        (old-ctr-right Int)
+        (sample-left SampleId)
+        (sample-right SampleId)
+        (ctr-left Int)
+        (ctr-right Int)
+    )
+    Bool
+    false
+)
 ; should this be two functions?
 
 (define-fun invariant
     (
-        (state-left <GameState_ANDidealA>)
-        (state-right <GameState_ANDrealA>)
+        (state-right <GameState_ANDrealA_<$<!n!>$>>)
+        (state-left <GameState_ANDidealA_<$<!n!>$>>)
+        
     )
     Bool
-    
         (let
             (
-                (bA_ideal (<pkg-state-Bit-bA> (<game-ANDidealA-pkgstate-bit> state-left)))
-                (bA_real (<pkg-state-Bit-bA> (<game-ANDrealA-pkgstate-bit> state-right)))
-                (bC_ideal (<pkg-state-Bit-bC> (<game-ANDidealA-pkgstate-bit> state-left)))
-                (bC_real (<pkg-state-Bit-bC> (<game-ANDrealA-pkgstate-bit> state-right)))
+                (bA_ideal (<pkg-state-Bit-<$<!n!>$>-bA> (<game-ANDidealA-<$<!n!>$>-pkgstate-bit> state-left)))
+                (bA_real  (<pkg-state-Bit-<$<!n!>$>-bA> (<game-ANDrealA-<$<!n!>$>-pkgstate-bit>  state-right)))
+                (bC_ideal (<pkg-state-Bit-<$<!n!>$>-bC> (<game-ANDidealA-<$<!n!>$>-pkgstate-bit> state-left)))
+                (bC_real  (<pkg-state-Bit-<$<!n!>$>-bC> (<game-ANDrealA-<$<!n!>$>-pkgstate-bit>  state-right)))
             )
             (and
                 (= bA_ideal bA_real) 
                 (= bC_ideal bC_real)
-                
             )
         )
 )
-; assume left is ideal and right is real
