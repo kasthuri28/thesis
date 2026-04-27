@@ -16,9 +16,12 @@ theorem AndA{
         }
     }
 
-    assumptions {
+    /* Amir: Notice that we want to prove this so we don't assume it */
+    /*
+    assumptions { 
         exp: ANDreal ~ ANDideal
     }
+    */
 
     gamehops{
         equivalence ANDreal ANDideal{
@@ -29,7 +32,8 @@ theorem AndA{
 
                 lemmas {
                     equal-aborts: []
-                    same-output: [no-abort]
+                    same-output: [no-abort] 
+                    /* or you can use same-output: [no-abort, relation-rand-is-eq] to use rand-is-eq as a helper relation */
                     invariant: [no-abort]
                 }
             }

@@ -12,18 +12,16 @@ package SimA{
     oracle SIM() -> (Bits(n), Bits(n), Bool){
         bA <- invoke GETA();
         b <- invoke GETb();
-
-        r <-$ Bits(n) sample-name rA; /* r1 */
-        rA <- Some(r);
+        /* Amir: I removed unnvecassary unwraps */
+        rA <-$ Bits(n) sample-name rA; /* r1 */
 
         if bA{
-            rAC <- Unwrap(rA);
+            rAC <- rA;
         } else{
             r <-$ Bits(n) sample-name rAC; /* r2 */
-            temp <- Some(r);
-            rAC <- XOR(Unwrap(rA), Unwrap(temp));
+            rAC <- XOR(rA, r);
         }
-        return (Unwrap(rA), rAC, b);
+        return (rA, rAC, b);
     }
 }
 
