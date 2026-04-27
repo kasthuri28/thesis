@@ -26,3 +26,6 @@ test*
 
 #build folder
 _build
+
+#.zip files
+*.zip
