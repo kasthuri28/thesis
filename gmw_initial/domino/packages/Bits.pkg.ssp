@@ -1,4 +1,4 @@
-package Set{
+package Bits{
     params{
         n:Integer /* security parameter */,
     }

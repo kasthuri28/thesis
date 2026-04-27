@@ -1,8 +1,9 @@
-composition AND_real_C{
+composition ANDrealC
+{
     const n: Integer;
     const XOR: fn Bits(n), Bits(n) -> Bits(n);
 
-     instance set = Set{
+     instance bit = Bits{
         params{
             n: n,
         }
@@ -15,13 +16,13 @@ composition AND_real_C{
     }
     compose {
         adversary: {
-            SETA: set,
-            SETC: set,
+            SETA: bit,
+            SETC: bit,
             VIEW: view,
         }
         view:{
-            GETA: set,
-            GETC: set,
+            GETA: bit,
+            GETC: bit,
         }
     }
 

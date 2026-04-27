@@ -2,14 +2,14 @@ theorem AndA{
     const n: Integer;
     const XOR: fn Bits(n), Bits(n) -> Bits(n);
 
-    instance AND_real_inst = AND_real_A {
+    instance ANDreal = ANDrealA{ 
         params {
             n: n,
             XOR: XOR,
         }
     }
 
-    instance AND_ideal_inst = AND_ideal_A {
+    instance ANDideal = ANDidealA {
         params {
             n: n,
             XOR: XOR,
@@ -17,12 +17,12 @@ theorem AndA{
     }
 
     assumptions {
-        exp: AND_real_inst ~ AND_ideal_inst
+        exp: ANDreal ~ ANDideal
     }
 
     gamehops{
-        equivalence AND_real_inst AND_real_inst{
-            VIEWA: {
+        equivalence ANDreal ANDideal{
+            VIEW: {
                 invariant:[
                     ./theorem/invariant.smt2
                 ]
@@ -33,9 +33,9 @@ theorem AndA{
                     invariant: [no-abort]
                 }
             }
-            /* SETA: {
+            SETA: {
                 invariant:[
-                    
+                    ./theorem/invariant.smt2
                 ]
 
                 lemmas {
@@ -46,14 +46,14 @@ theorem AndA{
             }
             SETC: {
                 invariant:[ 
-                    
+                    ./theorem/invariant.smt2
                 ]   
                 lemmas {
                     same-output: [no-abort]
                     equal-aborts: []
                     invariant: [no-abort]
                 }
-            } */
+            }
         } 
     }
 }  

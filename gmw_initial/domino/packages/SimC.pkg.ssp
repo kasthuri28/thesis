@@ -5,12 +5,12 @@ package SimC{
     }
     import oracles{
         GETC() -> Bool,
-        EVAL() -> Bool,
+        GETb() -> Bool,
     }
 
-    oracle VIEW() -> (Bits(n), Bits(n), Bits(n), Bool){
+    oracle SIM() -> (Bits(n), Bits(n), Bits(n), Bool){
         bC <- invoke GETC();
-        b <- invoke EVAL();
+        b <- invoke GETb();
 
         r <-$ Bits(n) sample-name rC;
         rC <- Some(r); 

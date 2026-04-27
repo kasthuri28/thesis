@@ -6,14 +6,11 @@ package SimA{
 
     import oracles{
         GETA() -> Bool,
-        EVAL() -> Bool,
         GETb() -> Bool,
     }
 
-    oracle VIEW() -> (Bits(n), Bits(n), Bool){
+    oracle SIM() -> (Bits(n), Bits(n), Bool){
         bA <- invoke GETA();
-        invoke EVAL();
-
         b <- invoke GETb();
 
         r <-$ Bits(n) sample-name rA; /* r1 */

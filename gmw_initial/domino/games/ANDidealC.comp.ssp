@@ -1,43 +1,46 @@
-composition AND_ideal_A{
+composition ANDidealC{
     const n: Integer;
     const XOR: fn Bits(n), Bits(n) -> Bits(n);
 
-    instance set = Set{
+    instance bit = Bits{
         params{
             n: n,
         }
     }
-
     instance eval = Eval{
         params{
             n: n,
         }
     }
-
-/* Indistiguishability between view from real protocol and view from simulator */
-    instance sim = SimA{
+    instance sim = SimC{
         params{
             n: n,
             XOR: XOR,
         }
     }
+    instance mod = ModC{
+        params{
+            n: n,
+        }
+    }
     compose {
         adversary: {
-            SETA: set,
-            SETC: set,
-            VIEW: sim,
+            SETA: bit,
+            SETC: bit,
+            VIEW: mod,
         }
-        sim: {
+        mod:{
             EVAL: eval,
-            GETA: set,
-            GETb: eval,
+            SIM: sim,
         }
         eval: {
-            GETA: set,
-            GETC: set,
+            GETA: bit,
+            GETC: bit,
         }
-
-
+        sim: {
+            GETC: bit,
+            GETb: eval,
+        }
     }
 
 }
