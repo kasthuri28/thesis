@@ -12,20 +12,21 @@ package SimC{
         bC <- invoke GETC();
         b <- invoke GETb();
 
-        r <-$ Bits(n) sample-name rC;
-        rC <- Some(r); 
-
-        r <-$ Bits(n) sample-name rAC;
-        rAC <- Some(r);
+        rC <-$ Bits(n) sample-name rC;
+        rAC <-$ Bits(n) sample-name rA;
         
-
+        if not b{
+            r <-$ Bits(n) sample-name rACC;
+            rAC <- XOR(rAC, r);
+        }
+        
         if bC{
-            rBC <- XOR(Unwrap(rAC), Unwrap(rC));
+            rBC <- XOR(rAC, rC);
         } else{
             r <-$ Bits(n) sample-name rBC;
-            temp <- Some(r);
-            rBC <- XOR(Unwrap(rAC), Unwrap(temp));
+            rBC <- XOR(rAC, r);
         }
-        return (Unwrap(rC), Unwrap(rAC), rBC, b);
+        return (rC, rAC, rBC, b);
     }
 }
+/* if c has b value and its input can't it just predict the input of the party A? */

@@ -12,7 +12,6 @@ package SimA{
     oracle SIM() -> (Bits(n), Bits(n), Bool){
         bA <- invoke GETA();
         b <- invoke GETb();
-        /* Amir: I removed unnvecassary unwraps */
         rA <-$ Bits(n) sample-name rA; /* r1 */
 
         if bA{
