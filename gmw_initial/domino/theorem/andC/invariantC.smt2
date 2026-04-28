@@ -1,4 +1,4 @@
-(define-fun randomness-mapping-VIEW
+(define-fun randomness-mapping-VIEW-ignore
     (
         (old-ctr-left Int)
         (old-ctr-right Int)
@@ -37,7 +37,7 @@
     )
 )
 
-(define-fun randomness-mapping-VIEW-ignore
+(define-fun randomness-mapping-VIEW
     (
         (old-ctr-left Int)
         (old-ctr-right Int)
