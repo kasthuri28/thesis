@@ -19,6 +19,7 @@ package ViewA{
         
         /* Randomness for party A */
         rA <-$ Bits(n) sample-name rA; /* r3 */
+        rC <-$ Bits(n) sample-name rC; /* r2 */
 
         if bA{
             rAC <- rA;
@@ -26,6 +27,14 @@ package ViewA{
             r <-$ Bits(n) sample-name rAC; /* r4 */
             rAC <- XOR(rA,r); /* r1 XOR r4 */
         }
+
+        rBC <-  XOR(rAC, rC); /* View include the randomness of all parties */
+
+        if not bC{
+            r <-$ Bits(n) sample-name rBC;
+            rBC <-  XOR(rAC, r);
+        }
+
         b <- (bA and bC);
 
         return (rA, rAC, b);
