@@ -14,31 +14,27 @@ package ViewC{
         bC <- invoke GETC();
 
         /* Randomness for party A */
-        r <-$ Bits(n) sample-name rA;
-        rA <- Some(r);
+        rA <-$ Bits(n) sample-name rA;
 
         /* Randomness for party C */
-        r <-$ Bits(n) sample-name rC;
-        rC <- Some(r);
+        rC <-$ Bits(n) sample-name rC;
 
-        rAC <- Unwrap(rA);
-
-        if not bA{
-            r <-$ Bits(n) sample-name rAC;
-            temp <- Some(r);
-            rAC <- XOR(Unwrap(rA), Unwrap(temp));
+        if bA{
+            rAC <- rA;      
+        }else{
+            r <-$ Bits(n) sample-name rACC;
+            rAC <- XOR(rA, r);
         }
 
-        rBC <-  XOR(rAC, Unwrap(rC));
-
-        if not bC{
+        if bC{
+            rBC <-  XOR(rAC, rC);
+        }else{
             r <-$ Bits(n) sample-name rBC;
-            temp <- Some(r);
-            rBC <-  XOR(rAC, Unwrap(temp));
+            rBC <-  XOR(rAC, r);
         }
 
         b <- (bA and bC);
 
-        return (Unwrap(rC),rAC, rBC, b);
+        return (rC,rAC, rBC, b);
     }
 }
