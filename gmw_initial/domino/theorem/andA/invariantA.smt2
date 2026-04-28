@@ -64,7 +64,6 @@
     Bool
     false
 )
-; should this be two functions?
 
 (define-state-relation relation-rand-is-eq
     (
@@ -75,14 +74,14 @@
         (rand-is-eq 
             (sample-id "view" "VIEW" "rA")
             (sample-id "sim" "SIM" "rA")
-            (get-rand-ctr-ANDreal (sample-id "view" "VIEW" "rA"))
-            (get-rand-ctr-ANDideal (sample-id "sim" "SIM" "rA"))
+            (get-rand-ctr-ANDrealA (sample-id "view" "VIEW" "rA"))
+            (get-rand-ctr-ANDidealA (sample-id "sim" "SIM" "rA"))
         )
         (rand-is-eq 
             (sample-id "view" "VIEW" "rAC")
             (sample-id "sim" "SIM" "rAC")
-            (get-rand-ctr-ANDreal (sample-id "view" "VIEW" "rAC"))
-            (get-rand-ctr-ANDideal (sample-id "sim" "SIM" "rAC"))
+            (get-rand-ctr-ANDrealA (sample-id "view" "VIEW" "rAC"))
+            (get-rand-ctr-ANDidealA (sample-id "sim" "SIM" "rAC"))
         )
     )
 )
@@ -98,22 +97,22 @@
     )
 )
 
-(define-fun invariant-ignore
-    (
-        (state-left <GameState_ANDrealA_<$<!n!>$>>)
-        (state-right <GameState_ANDidealA_<$<!n!>$>>)
-    )
-    Bool
-        (let
-            (
-                (bA_ideal (<pkg-state-Bit-<$<!n!>$>-bA> (<game-ANDidealA-<$<!n!>$>-pkgstate-bit> state-right)))
-                (bA_real  (<pkg-state-Bit-<$<!n!>$>-bA> (<game-ANDrealA-<$<!n!>$>-pkgstate-bit>  state-left)))
-                (bC_ideal (<pkg-state-Bit-<$<!n!>$>-bC> (<game-ANDidealA-<$<!n!>$>-pkgstate-bit> state-right)))
-                (bC_real  (<pkg-state-Bit-<$<!n!>$>-bC> (<game-ANDrealA-<$<!n!>$>-pkgstate-bit>  state-left)))
-            )
-            (and
-                (= bA_ideal bA_real) 
-                (= bC_ideal bC_real)
-            )
-        )
-)
+;(define-fun invariant-ignore
+;    (
+;        (state-left <GameState_ANDrealA_<$<!n!>$>>)
+;        (state-right <GameState_ANDidealA_<$<!n!>$>>)
+;    )
+;    Bool
+;        (let
+;            (
+;                (bA_ideal (<pkg-state-Bit-<$<!n!>$>-bA> (<game-ANDidealA-<$<!n!>$>-pkgstate-bit> state-right)))
+;                (bA_real  (<pkg-state-Bit-<$<!n!>$>-bA> (<game-ANDrealA-<$<!n!>$>-pkgstate-bit>  state-left)))
+;                (bC_ideal (<pkg-state-Bit-<$<!n!>$>-bC> (<game-ANDidealA-<$<!n!>$>-pkgstate-bit> state-right)))
+;                (bC_real  (<pkg-state-Bit-<$<!n!>$>-bC> (<game-ANDrealA-<$<!n!>$>-pkgstate-bit>  state-left)))
+;            )
+;            (and
+;                (= bA_ideal bA_real) 
+;                (= bC_ideal bC_real)
+;            )
+;        )
+; )

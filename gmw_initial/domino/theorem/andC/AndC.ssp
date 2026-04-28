@@ -1,45 +1,37 @@
-theorem AndA{
+theorem AndC{
     const n: Integer;
     const XOR: fn Bits(n), Bits(n) -> Bits(n);
 
-    instance ANDreal = ANDrealA{ 
+    instance ANDrealC = ANDrealC{ 
         params {
             n: n,
             XOR: XOR,
         }
     }
 
-    instance ANDideal = ANDidealA {
+    instance ANDidealC = ANDidealC {
         params {
             n: n,
             XOR: XOR,
         }
     }
-
-    /* Amir: Notice that we want to prove this so we don't assume it */
-    /*
-    assumptions { 
-        exp: ANDreal ~ ANDideal
-    }
-    */
 
     gamehops{
-        equivalence ANDreal ANDideal{
+        equivalence ANDrealC ANDidealC{
             VIEW: {
                 invariant:[
-                    ./theorem/invariant.smt2
+                    ./theorem/andC/invariantC.smt2
                 ]
 
                 lemmas {
                     equal-aborts: []
-                    same-output: [no-abort] 
-                    /* or you can use same-output: [no-abort, relation-rand-is-eq] to use rand-is-eq as a helper relation */
+                    same-output: [no-abort, relation-rand-is-eq] 
                     invariant: [no-abort]
                 }
             }
             SETA: {
                 invariant:[
-                    ./theorem/invariant.smt2
+                    ./theorem/andC/invariantC.smt2
                 ]
 
                 lemmas {
@@ -50,7 +42,7 @@ theorem AndA{
             }
             SETC: {
                 invariant:[ 
-                    ./theorem/invariant.smt2
+                    ./theorem/andC/invariantC.smt2
                 ]   
                 lemmas {
                     same-output: [no-abort]
