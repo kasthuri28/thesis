@@ -1,0 +1,19 @@
+package ModA{
+    params{
+        n: Integer,
+    }
+
+    import oracles{
+        EVAL(),
+        SIM() -> (Bits(n), Bits(n), Bool),
+    }
+
+    oracle VIEW() -> (Bits(n), Bits(n), Bool){
+        invoke EVAL();
+
+        res <- invoke SIM();
+        return res;
+    }
+}
+
+/* (r3,r4) = M(r1,r2)*/

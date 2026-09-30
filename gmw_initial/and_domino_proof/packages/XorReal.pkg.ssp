@@ -1,0 +1,15 @@
+package XorReal{
+    params{
+        n: Integer,
+        XOR: fn Bits(n), Bits(n) -> Bits(n),
+    }
+    
+    oracle OTP(c: Bool, r: Bits(n)) -> Bits(n){
+        k <-$ Bits(n) sample-name k;
+        if c{
+            return XOR(k, r);
+        } else{
+            return k;
+        }
+    }
+}

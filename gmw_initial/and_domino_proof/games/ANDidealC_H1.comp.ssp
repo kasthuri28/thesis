@@ -1,0 +1,53 @@
+composition ANDidealC_H1{
+    const n: Integer;
+    const XOR: fn Bits(n), Bits(n) -> Bits(n);
+
+    instance bit = Bit{
+        params{
+            n: n,
+        }
+    }
+    instance eval = Eval{
+        params{
+            n: n,
+        }
+    }
+    instance sim1 = SimC1{
+        params{
+            n: n,
+            XOR: XOR,
+        }
+    }
+    instance mod = ModC{
+        params{
+            n: n,
+        }
+    }
+    instance otp = XorReal{
+        params{
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    compose {
+        adversary: {
+            SETA: bit,
+            SETC: bit,
+            VIEW: mod,
+        }
+        mod:{
+            EVAL: eval,
+            SIM: sim1,
+        }
+        eval: {
+            GETA: bit,
+            GETC: bit,
+        }
+        sim1: {
+            GETC: bit,
+            GETb: eval,
+            OTP: otp,
+        }
+    }
+}

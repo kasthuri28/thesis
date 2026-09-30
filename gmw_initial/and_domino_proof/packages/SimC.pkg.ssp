@@ -1,0 +1,35 @@
+package SimC{
+    params{
+        n: Integer,
+        XOR: fn Bits(n), Bits(n) -> Bits(n),
+    }
+    import oracles{
+        GETC() -> Bool,
+        GETb() -> Bool,
+    }
+
+    oracle SIM() -> (Bits(n), Bits(n), Bits(n), Bool){
+        bC <- invoke GETC();
+        b <- invoke GETb();
+
+        rC <-$ Bits(n) sample-name rC;
+        rA <-$ Bits(n) sample-name rA;
+    
+        rAC <- rA;
+         
+        if not b{
+            r <-$ Bits(n) sample-name rACC;
+            rAC <- XOR(rAC, r);
+        }
+        
+        if bC{
+            rCA <- XOR(rAC, rC);
+        } else{
+            r <-$ Bits(n) sample-name rCA;
+            rCA <- XOR(rAC, r);
+        }
+        
+        return (rC, rAC, rCA, b);
+    }
+}
+/* if c has b value and its input can't it just predict the input of the party A? */

@@ -1,0 +1,152 @@
+theorem AndC{
+    const n: Integer;
+    const XOR: fn Bits(n), Bits(n) -> Bits(n);
+
+    instance ANDrealC = ANDrealC {
+        params {
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    instance ANDrealC_H1 = ANDrealC_H1 {
+        params {
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    instance ANDrealC_H2 = ANDrealC_H2 {
+        params {
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    instance ANDidealC_H2 = ANDidealC_H2 {
+        params {
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    instance ANDidealC_H1 = ANDidealC_H1 {
+        params {
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    instance ANDidealC = ANDidealC {
+        params {
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    instance XorRealG = XorRealG {
+        params {
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    instance XorIdealG = XorIdealG {
+        params {
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    assumptions {
+        Xor: XorRealG ~ XorIdealG
+    }
+
+    gamehops{
+        equivalence ANDrealC ANDrealC_H1{
+            invariant: ./theorem/andC/invariantC-real.smt2
+            VIEW: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETA: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETC: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+        }
+        reduction ANDrealC_H1 ANDrealC_H2 {
+            assumption Xor
+            map XorRealG ANDrealC_H1 { otp: otp }
+            map XorIdealG ANDrealC_H2 { otp: otp }
+        }
+
+        equivalence ANDrealC_H2 ANDidealC_H2{
+            invariant: ./theorem/andC/invariantC-middle.smt2
+            VIEW: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETA: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETC: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+        }
+
+        reduction ANDidealC_H1 ANDidealC_H2 {
+            assumption Xor
+            map XorRealG ANDidealC_H1 { otp: otp }
+            map XorIdealG ANDidealC_H2 { otp: otp }
+        }
+
+        equivalence ANDidealC_H1 ANDidealC{
+            invariant: ./theorem/andC/invariantC-ideal.smt2
+            VIEW: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETA: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETC: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,11 @@
+package XorIdeal{
+    params{
+        n: Integer,
+        XOR: fn Bits(n), Bits(n) -> Bits(n),
+    }
+    
+    oracle OTP(c: Bool, r: Bits(n)) -> Bits(n){
+        k <-$ Bits(n) sample-name k;
+        return k;
+    }
+}

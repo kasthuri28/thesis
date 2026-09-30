@@ -1,0 +1,40 @@
+package ViewC1{
+    params{
+        n: Integer,
+        XOR: fn Bits(n), Bits(n) -> Bits(n),
+    }
+    
+    import oracles{
+        GETA() -> Bool,
+        GETC() -> Bool,
+        OTP(c: Bool, r: Bits(n)) -> Bits(n),
+    }
+
+    oracle VIEW() -> (Bits(n), Bits(n), Bits(n), Bool){
+        bA <- invoke GETA();
+        bC <- invoke GETC();
+
+        rC <-$ Bits(n) sample-name rC;
+
+        /* rA is k from otp oracle;*/
+        if bA{
+            rAC <- invoke OTP(false, rC); /* rC doesn't matter here as bA is true */
+        }else{
+            r <-$ Bits(n) sample-name rACC;
+            rAC <- invoke OTP(true, r);
+        }
+
+        if bC{
+            rCA <-  XOR(rAC, rC);
+        }else{
+            r <-$ Bits(n) sample-name rCA;
+            rCA <-  XOR(rAC, r);
+        }
+
+        b <- (bA and bC);
+
+        return (rC,rAC, rCA, b);
+    }
+}
+
+/* otp comes from xorIdeal */

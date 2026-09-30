@@ -1,0 +1,47 @@
+theorem AndA{
+    const n: Integer;
+    const XOR: fn Bits(n), Bits(n) -> Bits(n);
+
+    instance ANDrealA = ANDrealA{ 
+        params {
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    instance ANDidealA = ANDidealA {
+        params {
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    gamehops{
+        equivalence ANDrealA ANDidealA{
+            invariant: ./theorem/andA/invariantA.smt2
+            VIEW: {
+                
+
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETA: {
+                lemmas {
+                    same-output: [no-abort]
+                    equal-aborts: []
+                    invariant: [no-abort]
+                }
+            }
+            SETC: {
+                lemmas {
+                    same-output: [no-abort]
+                    equal-aborts: []
+                    invariant: [no-abort]
+                }
+            }
+        } 
+    }
+}  

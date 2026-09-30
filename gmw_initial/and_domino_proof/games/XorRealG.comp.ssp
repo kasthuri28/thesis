@@ -1,0 +1,17 @@
+composition XorRealG{
+    const n: Integer;
+    const XOR: fn Bits(n), Bits(n) -> Bits(n);
+
+    instance otp = XorReal{
+        params{
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    compose {
+        adversary: {
+            OTP: otp,
+        }
+    }
+}

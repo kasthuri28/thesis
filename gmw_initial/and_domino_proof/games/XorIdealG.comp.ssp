@@ -1,0 +1,17 @@
+composition XorIdealG{
+    const n: Integer;
+    const XOR: fn Bits(n), Bits(n) -> Bits(n);
+
+    instance otp = XorIdeal{
+        params{
+            n: n,
+            XOR: XOR,
+        }
+    }
+
+    compose {
+        adversary: {
+            OTP: otp,
+        }
+    }
+}
