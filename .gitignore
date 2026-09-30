@@ -29,3 +29,6 @@ _build
 
 #.zip files
 *.zip
+
+# tutorial files
+proof_frog_tutorial/
