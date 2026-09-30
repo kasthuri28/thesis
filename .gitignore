@@ -32,3 +32,6 @@ _build
 
 # tutorial files
 proof_frog_tutorial/
+
+# domino files
+domino_src/
