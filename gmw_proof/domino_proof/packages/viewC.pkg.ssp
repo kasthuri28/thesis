@@ -1,0 +1,64 @@
+package ViewC{
+    import oracles{
+        GETx() -> Bool,
+        GETy() -> Bool,
+        OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> Bool,
+    }
+
+    /* C - OT sender, A - OT receiver.
+       view_C = (y; y1, r3, r5, r7; x2, w71; z) */
+
+    oracle VIEW() -> (Bool, Bool, Bool, Bool, Bool, Bool, Bool, Bool){
+        x <- invoke GETx();
+        y <- invoke GETy();
+
+        /* input sharing */
+        x2 <-$ Bool sample-name x2; /* A, sent to C */
+        x1 <- (x xor x2);
+
+        y1 <-$ Bool sample-name y1; /* C, sent to A */
+        y2 <- (y xor y1);
+
+        r3 <-$ Bool sample-name r3;
+        /* x1y2 + x2y1 */
+        w31_ot <- invoke OT(r3, /* s00 */
+                         (x2 xor r3), /* s01 ; xor with true is negation */
+                         (y2 xor r3), /* s10 */
+                         (x2 xor y2 xor r3), /* s11 */
+                         x1, y1);
+        w31 <- ((x1 and y1) xor w31_ot);
+        w32 <- ((x2 and y2) xor r3); 
+
+  
+        w41 <- (x1 xor y1);
+        w42 <- (x2 xor y2);
+
+  
+        r5 <-$ Bool sample-name r5;
+        w51_ot <- invoke OT(r5,
+                         (w32 xor r5),
+                         (w42 xor r5),
+                         (w32 xor w42 xor r5),
+                         w31, w41);
+        w51 <- ((w31 and w41) xor w51_ot);
+        w52 <- ((w32 and w42) xor r5);
+
+   
+        w61 <- (w31 xor w41);
+        w62 <- (w32 xor w42);
+
+        r7 <-$ Bool sample-name r7;
+        w71_ot <- invoke OT(r7,
+                         (w52 xor r7),
+                         (w62 xor r7),
+                         (w52 xor w62 xor r7),
+                         w51, w61);
+        w71 <- ((w51 and w61) xor w71_ot);
+        w72 <- ((w52 and w62) xor r7);
+
+        /* output: A sends w71 to C, C reconstructs z */
+        z <- (w71 xor w72);
+
+        return (y, y1, x2, r3, r5, r7, w71, z);
+    }
+}

@@ -1,0 +1,18 @@
+composition GMWrealC{
+    instance bit = Bit{}
+    instance ot = OT{}
+    instance view = ViewC{}
+    compose {
+        adversary: {
+            SETx: bit,
+            SETy: bit,
+            VIEW: view,
+        }
+        view:{
+            GETx: bit,
+            GETy: bit,
+            OT: ot,
+        }
+    }
+
+}

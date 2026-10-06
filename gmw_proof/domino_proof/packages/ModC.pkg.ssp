@@ -1,0 +1,14 @@
+package ModC{
+
+    import oracles{
+        EVAL(),
+        SIM() -> (Bool, Bool, Bool, Bool, Bool, Bool, Bool, Bool),
+    }
+
+    oracle VIEW() -> (Bool, Bool, Bool, Bool, Bool, Bool, Bool, Bool){
+        invoke EVAL();
+
+        res <- invoke SIM();
+        return res;
+    }
+}

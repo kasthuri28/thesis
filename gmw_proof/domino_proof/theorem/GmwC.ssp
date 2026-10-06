@@ -1,0 +1,31 @@
+theorem GmwC{
+    instance GMWrealC = GMWrealC {}
+    instance GMWidealC = GMWidealC {}
+
+    gamehops{
+        equivalence GMWrealC GMWidealC{
+            invariant: ./theorem/invariantC.smt2
+            VIEW: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETx: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETy: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+        }
+    }
+}

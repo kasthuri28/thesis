@@ -1,0 +1,33 @@
+package SimC{
+    import oracles{
+        GETy() -> Bool,
+        GETz() -> Bool,
+    }
+
+    oracle SIM() -> (Bool, Bool, Bool, Bool, Bool, Bool, Bool, Bool){
+        y <- invoke GETy();
+        z <- invoke GETz();
+
+        y1 <-$ Bool sample-name y1; /* C, sent to A */
+        y2 <- (y xor y1);
+
+        x2 <-$ Bool sample-name x2; /* A, sent to C */
+
+        r3 <- $ Bool sample-name r3;
+        w32 <- ((x2 and y2) xor r3);
+
+        w42 <- (x2 xor y2);
+
+        r5 <- $ Bool sample-name r5;
+        w52 <- ((w32 and w42) xor r5);
+
+        w62 <- (w32 xor w42);
+
+        r7 <- $ Bool sample-name r7;
+        w72 <- ((w52 and w62) xor r7);
+
+        w71 <- (z xor w72);
+
+        return (y, y1, x2, r3, r5, r7, w71, z);
+    }
+}
