@@ -1,0 +1,33 @@
+composition GMWrealC_OTreal{
+    const n: Integer;
+    const gen: fn Bits(n) -> (Bits(n), Bits(n));
+    const ogen: fn Bits(n) -> (Bits(n), Bits(n));
+    const enc: fn Bits(n), Bool, Bits(n) -> Bits(n);
+
+    instance bit = Bit{}
+    instance view = ViewC{
+        params{
+            n: n,
+        }
+    }
+    instance ot = OTrealS{
+        params{
+            n: n,
+            gen: gen,
+            ogen: ogen,
+            enc: enc,
+        }
+    }
+    compose {
+        adversary: {
+            SETx: bit,
+            SETy: bit,
+            VIEW: view,
+        }
+        view:{
+            GETx: bit,
+            GETy: bit,
+            OT: ot,
+        }
+    }
+}

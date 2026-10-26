@@ -1,0 +1,57 @@
+package SimC{
+    params{
+        n: Integer,
+    }
+
+    import oracles{
+        GETy() -> Bool,
+        GETz() -> Bool,
+        OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> (
+            Bits(n), Bits(n), Bits(n), Bits(n),
+            Bits(n), Bits(n), Bits(n), Bits(n)),
+    }
+    oracle SIM() -> (Bool, Bool, Bool, Bool, Bool, Bool, Bool, Bool,
+                     (Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)),
+                     (Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)),
+                     (Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n))){
+        y <- invoke GETy();
+        z <- invoke GETz();
+
+        y1 <-$ Bool sample-name y1; /* C, sent to A */
+        y2 <- (y xor y1);
+
+        x2 <-$ Bool sample-name x2; /* A, sent to C */
+
+        r3 <-$ Bool sample-name r3;
+        (pk3_00, pk3_01, pk3_10, pk3_11, e3_00, e3_01, e3_10, e3_11) <- parse invoke OTSIM(r3, 
+                                            (x2 xor r3), 
+                                            (y2 xor r3), 
+                                            (x2 xor y2 xor r3));
+        w32 <- ((x2 and y2) xor r3);
+
+        w42 <- (x2 xor y2);
+
+        r5 <-$ Bool sample-name r5;
+        (pk5_00, pk5_01, pk5_10, pk5_11, e5_00, e5_01, e5_10, e5_11) <- parse invoke OTSIM(r5, 
+                                            (w32 xor r5), 
+                                            (w42 xor r5), 
+                                            (w32 xor w42 xor r5));
+        w52 <- ((w32 and w42) xor r5);
+
+        w62 <- (w32 xor w42);
+
+        r7 <-$ Bool sample-name r7;
+        (pk7_00, pk7_01, pk7_10, pk7_11, e7_00, e7_01, e7_10, e7_11) <- parse invoke OTSIM(r7, 
+                                            (w52 xor r7),  
+                                            (w62 xor r7), 
+                                            (w52 xor w62 xor r7));
+        w72 <- ((w52 and w62) xor r7);
+
+        w71 <- (z xor w72);
+
+        return (y, y1, x2, r3, r5, r7, w71, z,
+                (pk3_00, pk3_01, pk3_10, pk3_11, e3_00, e3_01, e3_10, e3_11),
+                (pk5_00, pk5_01, pk5_10, pk5_11, e5_00, e5_01, e5_10, e5_11),
+                (pk7_00, pk7_01, pk7_10, pk7_11, e7_00, e7_01, e7_10, e7_11));
+    }
+}

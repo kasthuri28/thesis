@@ -1,0 +1,24 @@
+package OTidealS{
+    params{
+        n: Integer,
+    }
+
+    import oracles{
+        OTF(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> Bool /* ideal OT functionality */,
+        OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> (
+            Bits(n), Bits(n), Bits(n), Bits(n),
+            Bits(n), Bits(n), Bits(n), Bits(n)),
+    }
+
+    /* ideal OT + sender simulator */
+    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (Bool,
+            Bits(n), Bits(n), Bits(n), Bits(n),
+            Bits(n), Bits(n), Bits(n), Bits(n)){
+                
+        output <- invoke OTF(s00, s01, s10, s11, m0, m1);
+        (pk00, pk01, pk10, pk11, e00, e01, e10, e11) <- parse invoke OTSIM(s00, s01, s10, s11);
+
+        return (output, pk00, pk01, pk10, pk11,
+                     e00, e01, e10, e11);
+    }
+}

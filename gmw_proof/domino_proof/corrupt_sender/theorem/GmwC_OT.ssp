@@ -1,0 +1,88 @@
+theorem GmwC_OT{
+
+    const n: Integer;
+    const gen: fn Bits(n) -> (Bits(n), Bits(n));
+    const ogen: fn Bits(n) -> (Bits(n), Bits(n));
+    const enc: fn Bits(n), Bool, Bits(n) -> Bits(n);
+
+    instance GMWreal_OTreal = GMWrealC_OTreal{
+        params{
+            n: n,
+            gen: gen,
+            ogen: ogen,
+            enc: enc,
+        }
+    }
+    instance GMWreal_OTideal = GMWrealC_OTideal{
+        params{
+            n: n,
+            gen: gen,
+        }
+    }
+    instance GMWideal_OTsim = GMWidealC_OT{
+        params{
+            n: n,
+            gen: gen,
+        }
+    }
+
+    instance OTRealS = OTRealS{
+        params{
+            n: n,
+            gen: gen,
+            ogen: ogen,
+            enc: enc,
+        }
+    }
+    instance OTIdealS = OTIdealS{
+        params{
+            n: n,
+            gen: gen,
+        }
+    }
+
+    assumptions{
+        OTSec: OTRealS ~ OTIdealS
+    }
+
+    gamehops{
+        reduction GMWreal_OTreal GMWreal_OTideal{
+            assumption OTSec
+
+            map OTRealS GMWreal_OTreal{
+                ot: ot
+            }
+
+            map OTIdealS GMWreal_OTideal{
+                ot: ot
+                otf: otf
+                otsim: otsim
+            }
+        }
+
+        equivalence GMWreal_OTideal GMWideal_OTsim{
+            invariant: ./theorem/invariantC_OT.smt2
+            VIEW: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETx: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETy: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+        }
+    }
+}
