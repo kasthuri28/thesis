@@ -1,0 +1,23 @@
+package Bit{
+    state{
+        x: Bool /* input 2 bit for party P1 */,
+        y: Bool /* input 2 bit for party P2 */,
+    }
+
+    oracle SETx(in: Bool){
+        x <- in;
+
+    }
+    oracle SETy(in: Bool){
+        y <- in;
+
+    }
+
+    oracle GETx() -> Bool{
+        return x;
+    }
+
+    oracle GETy() -> Bool{
+        return y;
+    }  
+}

@@ -1,0 +1,46 @@
+composition GMWidealA_OT{
+    const n: Integer;
+    const gen: fn Bits(n) -> (Bits(n), Bits(n));
+    const ogen: fn Bits(n) -> (Bits(n), Bits(n));
+    const enc: fn Bits(n), Bool, Bits(n) -> Bits(n);
+
+    instance bit = Bit{}
+    instance mod = ModA{
+        params{
+            n: n,
+        }
+    }
+    instance eval = Eval{}
+    instance sim = SimA{
+        params{
+            n: n,
+        }
+    }
+    instance otsim = OTsimR{
+        params{
+            n: n,
+            gen: gen,
+            ogen: ogen,
+            enc: enc,
+        }
+    }
+    compose {
+        adversary: {
+            SETx: bit,
+            SETy: bit,
+            VIEW: mod,
+        }
+        mod:{
+            EVAL: eval,
+            SIM: sim,
+        }
+        eval: {
+            GETx: bit,
+            GETy: bit,
+        }
+        sim: {
+            GETx: bit,
+            OTSIM: otsim,
+        }
+    }
+}

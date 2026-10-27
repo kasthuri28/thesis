@@ -1,0 +1,42 @@
+package SimA{
+    params{
+        n: Integer,
+    }
+
+    import oracles{
+        GETx() -> Bool,
+        OTSIM(m0: Bool, m1: Bool, output: Bool) -> (
+            Bool, Bool,
+            Bits(n), Bits(n), Bits(n), Bits(n),
+            Bits(n), Bits(n), Bits(n), Bits(n)),
+    }
+    oracle SIM() -> (Bool, Bool, Bool, Bool, Bool, Bool,
+                        (Bool, Bool, Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T3 */,
+                        (Bool, Bool, Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T5 */,
+                        (Bool, Bool, Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T7 */){
+        x <- invoke GETx();
+
+        x2 <-$ Bool sample-name x2; /* A, sent to C */
+        x1 <- (x xor x2);
+
+        y1 <-$ Bool sample-name y1; /* C, sent to A */
+
+        w31_ot <-$ Bool sample-name u3;
+        (m3_0, m3_1, k3_00, k3_01, k3_10, k3_11, c3_00, c3_01, c3_10, c3_11) <- parse invoke OTSIM(x1, y1, w31_ot);
+        w31 <- ((x1 and y1) xor w31_ot);
+        w41 <- (x1 xor y1);
+
+        w51_ot <-$ Bool sample-name u5;
+        (m5_0, m5_1, k5_00, k5_01, k5_10, k5_11, c5_00, c5_01, c5_10, c5_11) <- parse invoke OTSIM(w31, w41, w51_ot);
+        w51 <- ((w31 and w41) xor w51_ot);
+        w61 <- (w31 xor w41);
+
+        w71_ot <-$ Bool sample-name u7;
+        (m7_0, m7_1, k7_00, k7_01, k7_10, k7_11, c7_00, c7_01, c7_10, c7_11) <- parse invoke OTSIM(w51, w61, w71_ot);
+
+        return (x, x2, y1, w31_ot, w51_ot, w71_ot,
+                (m3_0, m3_1, k3_00, k3_01, k3_10, k3_11, c3_00, c3_01, c3_10, c3_11),
+                (m5_0, m5_1, k5_00, k5_01, k5_10, k5_11, c5_00, c5_01, c5_10, c5_11),
+                (m7_0, m7_1, k7_00, k7_01, k7_10, k7_11, c7_00, c7_01, c7_10, c7_11));
+    }
+}

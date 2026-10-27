@@ -1,0 +1,8 @@
+composition XorRealG{
+    instance otp = XorReal{}
+    compose {
+        adversary: {
+            OTP: otp,
+        }
+    }
+}

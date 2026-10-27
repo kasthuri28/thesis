@@ -1,0 +1,150 @@
+theorem GmwA_OT{
+
+    const n: Integer;
+    const gen: fn Bits(n) -> (Bits(n), Bits(n));
+    const ogen: fn Bits(n) -> (Bits(n), Bits(n));
+    const enc: fn Bits(n), Bool, Bits(n) -> Bits(n);
+
+    instance GMWrealA_OTreal = GMWrealA_OTreal{
+        params{
+            n: n,
+            gen: gen,
+            ogen: ogen,
+            enc: enc,
+        }
+    }
+    instance GMWrealA_OTideal = GMWrealA_OTideal{
+        params{
+            n: n,
+            gen: gen,
+            ogen: ogen,
+            enc: enc,
+        }
+    }
+    instance GMWrealA_H1 = GMWrealA_H1{
+        params{
+            n: n,
+            gen: gen,
+            ogen: ogen,
+            enc: enc,
+        }
+    }
+    instance GMWrealA_H2 = GMWrealA_H2{
+        params{
+            n: n,
+            gen: gen,
+            ogen: ogen,
+            enc: enc,
+        }
+    }
+    instance GMWidealA_OT = GMWidealA_OT{
+        params{
+            n: n,
+            gen: gen,
+            ogen: ogen,
+            enc: enc,
+        }
+    }
+
+    instance OTRealR = OTRealR{
+        params{
+            n: n,
+            gen: gen,
+            ogen: ogen,
+            enc: enc,
+        }
+    }
+    instance OTIdealR = OTIdealR{
+        params{
+            n: n,
+            gen: gen,
+            ogen: ogen,
+            enc: enc,
+        }
+    }
+    instance XorRealG = XorRealG{}
+    instance XorIdealG = XorIdealG{}
+
+    assumptions{
+        OTSec: OTRealR ~ OTIdealR
+        Xor: XorRealG ~ XorIdealG
+    }
+
+    gamehops{
+        reduction GMWrealA_OTreal GMWrealA_OTideal{
+            assumption OTSec
+
+            map OTRealR GMWrealA_OTreal{
+                ot: ot
+            }
+
+            map OTIdealR GMWrealA_OTideal{
+                ot: ot
+                otf: otf
+                otsim: otsim
+            }
+        }
+
+        equivalence GMWrealA_OTideal GMWrealA_H1{
+            invariant: ./theorem/invariantA_OT_H1.smt2
+            VIEW: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETx: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETy: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+        }
+
+        reduction GMWrealA_H1 GMWrealA_H2{
+            assumption Xor
+
+            map XorRealG GMWrealA_H1{
+                otp: otp
+            }
+
+            map XorIdealG GMWrealA_H2{
+                otp: otp
+            }
+        }
+
+        equivalence GMWrealA_H2 GMWidealA_OT{
+            invariant: ./theorem/invariantA_OT_H2.smt2
+            VIEW: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETx: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+            SETy: {
+                lemmas {
+                    equal-aborts: []
+                    same-output: [no-abort]
+                    invariant: [no-abort]
+                }
+            }
+        }
+    }
+}

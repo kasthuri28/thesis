@@ -1,0 +1,30 @@
+composition OTIdealR{
+    const n: Integer;
+    const gen: fn Bits(n) -> (Bits(n), Bits(n));
+    const ogen: fn Bits(n) -> (Bits(n), Bits(n));
+    const enc: fn Bits(n), Bool, Bits(n) -> Bits(n);
+
+    instance ot = OTidealR{
+        params{
+            n: n,
+        }
+    }
+    instance otf = OT{}
+    instance otsim = OTsimR{
+        params{
+            n: n,
+            gen: gen,
+            ogen: ogen,
+            enc: enc,
+        }
+    }
+    compose {
+        adversary: {
+            OT: ot,
+        }
+        ot: {
+            OTF: OT of otf,
+            OTSIM: otsim,
+        }
+    }
+}

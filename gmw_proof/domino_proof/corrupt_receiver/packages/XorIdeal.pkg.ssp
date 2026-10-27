@@ -1,0 +1,6 @@
+package XorIdeal{
+    oracle OTP(c: Bool) -> Bool{
+        k <-$ Bool sample-name k;
+        return k;
+    }
+}
