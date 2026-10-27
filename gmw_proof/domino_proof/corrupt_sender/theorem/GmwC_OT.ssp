@@ -19,7 +19,7 @@ theorem GmwC_OT{
             gen: gen,
         }
     }
-    instance GMWideal_OTsim = GMWidealC_OT{
+    instance GMWideal_OTsim = GMWidealC_OTsim{
         params{
             n: n,
             gen: gen,

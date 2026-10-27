@@ -1,4 +1,4 @@
-composition GMWidealC_OT{
+composition GMWidealC_OTsim{
     const n: Integer;
     const gen: fn Bits(n) -> (Bits(n), Bits(n));
 
