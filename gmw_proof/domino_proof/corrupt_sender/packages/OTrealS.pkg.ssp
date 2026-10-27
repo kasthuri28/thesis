@@ -1,4 +1,5 @@
-package OTrealS{ /* This is for getting the OT transcript while running the construction with key samplability and CPA */
+package OTrealS{ /* This is for getting the OT transcript while running the construction with key samplability and CPA.
+                    The sender's view is its input (s00..s11), its randomness (e00..e11) and the receiver's message (pk00..pk11). */
     params{
         n: Integer,
         gen: fn Bits(n) -> (Bits(n), Bits(n)) /* Gen(1^n) -> (pk, sk) */,
@@ -6,6 +7,7 @@ package OTrealS{ /* This is for getting the OT transcript while running the cons
         /* enc: fn Bits(n), Bool, Bits(n) -> Bits(n) Enc(pk, m; r) -> cipher_text, */
     }
     oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (Bool,
+            Bool, Bool, Bool, Bool,
             Bits(n), Bits(n), Bits(n), Bits(n),
             Bits(n), Bits(n), Bits(n), Bits(n)){
 
@@ -51,7 +53,7 @@ package OTrealS{ /* This is for getting the OT transcript while running the cons
         c10 <- enc(pk10, s10, e10);
         c11 <- enc(pk11, s11, e11); */
 
-        return (output, pk00, pk01, pk10, pk11,
+        return (output, s00, s01, s10, s11, pk00, pk01, pk10, pk11,
                      e00, e01, e10, e11);
     }
 }

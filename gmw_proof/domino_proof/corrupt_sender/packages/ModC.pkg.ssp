@@ -6,15 +6,15 @@ package ModC{
     import oracles{
         EVAL(),
         SIM() -> (Bool, Bool, Bool, Bool, Bool, Bool, Bool, Bool,
-                  (Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T3 */,
-                  (Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T5 */,
-                  (Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T7 */),
+                  (Bool, Bool, Bool, Bool, Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T3 */,
+                  (Bool, Bool, Bool, Bool, Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T5 */,
+                  (Bool, Bool, Bool, Bool, Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T7 */),
     }
 
     oracle VIEW() -> (Bool, Bool, Bool, Bool, Bool, Bool, Bool, Bool,
-                        (Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T3 */,
-                        (Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T5 */,
-                        (Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T7 */){
+                        (Bool, Bool, Bool, Bool, Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T3 */,
+                        (Bool, Bool, Bool, Bool, Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T5 */,
+                        (Bool, Bool, Bool, Bool, Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T7 */){
         invoke EVAL();
 
         res <- invoke SIM();

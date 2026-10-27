@@ -3,14 +3,12 @@ theorem GmwC_OT{
     const n: Integer;
     const gen: fn Bits(n) -> (Bits(n), Bits(n));
     const ogen: fn Bits(n) -> (Bits(n), Bits(n));
-    const enc: fn Bits(n), Bool, Bits(n) -> Bits(n);
 
     instance GMWreal_OTreal = GMWrealC_OTreal{
         params{
             n: n,
             gen: gen,
             ogen: ogen,
-            enc: enc,
         }
     }
     instance GMWreal_OTideal = GMWrealC_OTideal{
@@ -31,7 +29,6 @@ theorem GmwC_OT{
             n: n,
             gen: gen,
             ogen: ogen,
-            enc: enc,
         }
     }
     instance OTIdealS = OTIdealS{

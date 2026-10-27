@@ -8,6 +8,7 @@ package OTsimS{
        All four keys come from gen*/
 
     oracle OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> (
+            Bool, Bool, Bool, Bool,
             Bits(n), Bits(n), Bits(n), Bits(n),
             Bits(n), Bits(n), Bits(n), Bits(n)){
         k00 <-$ Bits(n) sample-name k00;
@@ -25,7 +26,8 @@ package OTsimS{
         e10 <-$ Bits(n) sample-name e10;
         e11 <-$ Bits(n) sample-name e11;
 
-        return (pk00, pk01, pk10, pk11,
+        return (s00, s01, s10, s11,
+                pk00, pk01, pk10, pk11,
                 e00, e01, e10, e11);
     }
 }
