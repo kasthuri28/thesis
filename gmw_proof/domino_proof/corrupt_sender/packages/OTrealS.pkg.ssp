@@ -3,7 +3,7 @@ package OTrealS{ /* This is for getting the OT transcript while running the cons
         n: Integer,
         gen: fn Bits(n) -> (Bits(n), Bits(n)) /* Gen(1^n) -> (pk, sk) */,
         ogen: fn Bits(n) -> (Bits(n), Bits(n)) /* oGen(1^n) -> (pk, r) */,
-        enc: fn Bits(n), Bool, Bits(n) -> Bits(n) /* Enc(pk, m; r) -> cipher_text */,
+        /* enc: fn Bits(n), Bool, Bits(n) -> Bits(n) Enc(pk, m; r) -> cipher_text, */
     }
     oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (Bool,
             Bits(n), Bits(n), Bits(n), Bits(n),
@@ -45,11 +45,11 @@ package OTrealS{ /* This is for getting the OT transcript while running the cons
         e10 <-$ Bits(n) sample-name e10;
         e11 <-$ Bits(n) sample-name e11;
 
-        /* this is actually not needed, but we keep it for the sake of the view */
+        /* this is actually not needed, but we keep it for the sake of the view
         c00 <- enc(pk00, s00, e00);
         c01 <- enc(pk01, s01, e01);
         c10 <- enc(pk10, s10, e10);
-        c11 <- enc(pk11, s11, e11);
+        c11 <- enc(pk11, s11, e11); */
 
         return (output, pk00, pk01, pk10, pk11,
                      e00, e01, e10, e11);

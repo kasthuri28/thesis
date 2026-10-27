@@ -55,3 +55,14 @@ package SimC{
                 (pk7_00, pk7_01, pk7_10, pk7_11, e7_00, e7_01, e7_10, e7_11));
     }
 }
+
+/* So, usually, the model for the real protocol contains real protocol messages for everything. In a first game-hop, one "idealizes" the OT part, i.e., the OT sub-protocol is replaced by an ideal functionality + a simulator. 
+The simulator is necessary because the view which the adversary gets contains OT protocol messages and randomness in the real game, and if they disappear in a game-hop, then things would be easily distinguishable. 
+So, now, we have a game which looks similar to your "real game", except that there is a simulator for the OT messages in addition.
+However, if the simulator packages is "on the very left" of the game, then one can ignore it for the last game-hop.
+This is because if Real and Ideal are equal, then also Sim --> Real and Sim --> Ideal are equal.
+So, what you proved might exactly prove what one needs to prove, because Sim is just a modifier in front of the game.
+The reason that I call this "pushing a package into the adversary" is as follows:
+We want to prove that Pr[A --> Sim --> Real] = Pr[A --> Sim --> Ideal]. 
+We usually prove this by "cutting off the adversary A" and prove that Sim --> Real and Sim --> Ideal behave the same.
+But instead, we can also "make the adversary larger" and cut off A --> Sim instead of just A.*/
