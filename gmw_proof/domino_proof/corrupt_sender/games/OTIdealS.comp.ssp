@@ -7,7 +7,6 @@ composition OTIdealS{
             n: n,
         }
     }
-    instance otf = OT{}
 
     instance otsim = OTsimS{
         params{
@@ -21,7 +20,6 @@ composition OTIdealS{
             OT: ot,
         }
         ot: {
-            OTF: OT of otf, 
             OTSIM: otsim,
         }
     }

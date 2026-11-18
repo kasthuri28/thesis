@@ -6,7 +6,7 @@ package OTrealS{ /* This is for getting the OT transcript while running the cons
         ogen: fn Bits(n) -> (Bits(n), Bits(n)) /* oGen(1^n) -> (pk, r) */,
         /* enc: fn Bits(n), Bool, Bits(n) -> Bits(n) Enc(pk, m; r) -> cipher_text, */
     }
-    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (Bool,
+    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (
             Bool, Bool, Bool, Bool,
             Bits(n), Bits(n), Bits(n), Bits(n),
             Bits(n), Bits(n), Bits(n), Bits(n)){
@@ -21,23 +21,18 @@ package OTrealS{ /* This is for getting the OT transcript while running the cons
         (pk10, r10) <- parse ogen(k10);
         (pk11, r11) <- parse ogen(k11);
 
-        output <- s00;
         if m0{
             if m1{
                 (pk11, sk11) <- parse gen(k11);
-                output <- s11;
             } else {
                 (pk10, sk10) <- parse gen(k10);
-                output <- s10;
             }
         }
         else{
             if m1{
                 (pk01, sk01) <- parse gen(k01);
-                output <- s01;
             } else {
                 (pk00, sk00) <- parse gen(k00);
-                output <- s00;
             }
         }
 
@@ -53,7 +48,7 @@ package OTrealS{ /* This is for getting the OT transcript while running the cons
         c10 <- enc(pk10, s10, e10);
         c11 <- enc(pk11, s11, e11); */
 
-        return (output, s00, s01, s10, s11, pk00, pk01, pk10, pk11,
+        return (s00, s01, s10, s11, pk00, pk01, pk10, pk11,
                      e00, e01, e10, e11);
     }
 }

@@ -6,16 +6,14 @@ package ViewC{
     import oracles{
         GETx() -> Bool,
         GETy() -> Bool,
-        OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (Bool,
+        OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (
             Bool, Bool, Bool, Bool,
             Bits(n), Bits(n), Bits(n), Bits(n),
             Bits(n), Bits(n), Bits(n), Bits(n)),
     }
 
     /* C - OT sender
-    A - OT receiver. 
-       view_C = (y, x2, y1, r3, r5, r7, w71, z, T3, T5, T7),
-       Tk = (s00..s11 sender input, pk00..pk11 received, e00..e11 sender randomness) */
+    A - OT receiver. */
 
     oracle VIEW() -> (Bool, Bool, Bool, Bool, Bool, Bool, Bool, Bool,
                         (Bool, Bool, Bool, Bool, Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n), Bits(n)) /* T3 */,
@@ -33,11 +31,12 @@ package ViewC{
 
         r3 <-$ Bool sample-name r3;
         /* x1y2 + x2y1 */
-        (w31_ot, s3_00, s3_01, s3_10, s3_11, pk3_00, pk3_01, pk3_10, pk3_11, e3_00, e3_01, e3_10, e3_11) <- parse invoke OT(r3, /* s00 */
+        (s3_00, s3_01, s3_10, s3_11, pk3_00, pk3_01, pk3_10, pk3_11, e3_00, e3_01, e3_10, e3_11) <- parse invoke OT(r3, /* s00 */
                          (x2 xor r3), /* s01 */
                          (y2 xor r3), /* s10 */
                          (x2 xor y2 xor r3), /* s11 */
                          x1, y1);
+        w31_ot <- (r3 xor (y1 and x2) xor (x1 and y2)); /* A's OT output s_{x1 y1} */
         w31 <- ((x1 and y1) xor w31_ot);
         w32 <- ((x2 and y2) xor r3);
 
@@ -45,11 +44,12 @@ package ViewC{
         w42 <- (x2 xor y2);
 
         r5 <-$ Bool sample-name r5;
-        (w51_ot, s5_00, s5_01, s5_10, s5_11, pk5_00, pk5_01, pk5_10, pk5_11, e5_00, e5_01, e5_10, e5_11) <- parse invoke OT(r5,
+        (s5_00, s5_01, s5_10, s5_11, pk5_00, pk5_01, pk5_10, pk5_11, e5_00, e5_01, e5_10, e5_11) <- parse invoke OT(r5,
                          (w32 xor r5),
                          (w42 xor r5),
                          (w32 xor w42 xor r5),
                          w31, w41);
+        w51_ot <- (r5 xor (w41 and w32) xor (w31 and w42)); /* A's OT output s_{w31 w41} */
         w51 <- ((w31 and w41) xor w51_ot);
         w52 <- ((w32 and w42) xor r5);
 
@@ -57,11 +57,12 @@ package ViewC{
         w62 <- (w32 xor w42);
 
         r7 <-$ Bool sample-name r7;
-        (w71_ot, s7_00, s7_01, s7_10, s7_11, pk7_00, pk7_01, pk7_10, pk7_11, e7_00, e7_01, e7_10, e7_11) <- parse invoke OT(r7,
+        (s7_00, s7_01, s7_10, s7_11, pk7_00, pk7_01, pk7_10, pk7_11, e7_00, e7_01, e7_10, e7_11) <- parse invoke OT(r7,
                          (w52 xor r7),
                          (w62 xor r7),
                          (w52 xor w62 xor r7),
                          w51, w61);
+        w71_ot <- (r7 xor (w61 and w52) xor (w51 and w62)); /* A's OT output s_{w51 w61} */
         w71 <- ((w51 and w61) xor w71_ot);
         w72 <- ((w52 and w62) xor r7);
 

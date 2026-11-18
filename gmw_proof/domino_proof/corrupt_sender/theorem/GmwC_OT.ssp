@@ -52,7 +52,6 @@ theorem GmwC_OT{
 
             map OTIdealS GMWreal_OTideal{
                 ot: ot
-                otf: otf
                 otsim: otsim
             }
         }
