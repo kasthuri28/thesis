@@ -19,10 +19,8 @@ wheels/
 sem_extension
 test*
 
-#images
-*.jpg
-*.jpeg
-*.png
+#proof_images
+domino_proof_and_images
 
 #build folder
 _build
@@ -32,6 +30,7 @@ _build
 
 # tutorial files
 proof_frog_tutorial/
+ProofFrog/
 
 # domino files
 domino_src/
