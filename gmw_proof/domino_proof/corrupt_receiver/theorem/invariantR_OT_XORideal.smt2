@@ -1,5 +1,5 @@
-; H2 (GMWrealR_H2) vs G2 (GMWidealR_OT).
-; R's OT outputs w12, w32, w52 (the 1st, 2nd and 3rd OTP call in H2) are the simulator's u1, u3, u5.
+; GMWrealR_XORideal vs G2 (GMWidealR_OTsim).
+; R's OT outputs w12, w32, w52 (the 1st, 2nd and 3rd OTP call in GMWrealR_XORideal) are the simulator's u1, u3, u5.
 ; otsim.OTSIM is called three times per VIEW in both games, so the simulator randomness r is matched call by call (same offset).
 (define-fun randomness-mapping-VIEW
     ((id-0 SampleId) (id-1 SampleId) (offset-0 Int) (offset-1 Int))

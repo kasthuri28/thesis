@@ -1,9 +1,9 @@
-composition GMWrealR_H2{
+composition GMWrealR_XORideal{
     const n: Integer;
     const otsim_r: fn Bool, Bool, Bool, Bits(n) -> Bits(n);
 
     instance bit = Bit{}
-    instance view = ViewR_H{
+    instance view = ViewR_XOR{
         params{
             n: n,
         }

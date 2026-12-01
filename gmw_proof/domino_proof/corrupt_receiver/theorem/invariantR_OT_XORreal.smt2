@@ -1,6 +1,6 @@
-; G1 (GMWrealR_OTideal) vs H1 (GMWrealR_H1).
+; G1 (GMWrealR_OTideal) vs GMWrealR_XORreal.
 ; S's random shares w11, w31, w51 of the AND gates G1, G3, G5 in G1 are the one-time-pad keys
-; of the 1st, 2nd and 3rd OTP call in H1.
+; of the 1st, 2nd and 3rd OTP call in GMWrealR_XORreal.
 ; otsim.OTSIM is called three times per VIEW in both games, so the simulator randomness r is matched call by call (same offset).
 (define-fun randomness-mapping-VIEW
     ((id-0 SampleId) (id-1 SampleId) (offset-0 Int) (offset-1 Int))

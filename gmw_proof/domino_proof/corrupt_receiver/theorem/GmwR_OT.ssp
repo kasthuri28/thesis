@@ -21,19 +21,19 @@ theorem GmwR_OT{
             otsim_r: otsim_r,
         }
     }
-    instance GMWrealR_H1 = GMWrealR_H1{
+    instance GMWrealR_XORreal = GMWrealR_XORreal{
         params{
             n: n,
             otsim_r: otsim_r,
         }
     }
-    instance GMWrealR_H2 = GMWrealR_H2{
+    instance GMWrealR_XORideal = GMWrealR_XORideal{
         params{
             n: n,
             otsim_r: otsim_r,
         }
     }
-    instance GMWidealR_OT = GMWidealR_OT{
+    instance GMWidealR_OTsim = GMWidealR_OTsim{
         params{
             n: n,
             otsim_r: otsim_r,
@@ -76,8 +76,8 @@ theorem GmwR_OT{
             }
         }
 
-        equivalence GMWrealR_OTideal GMWrealR_H1{
-            invariant: ./theorem/invariantR_OT_H1.smt2
+        equivalence GMWrealR_OTideal GMWrealR_XORreal{
+            invariant: ./theorem/invariantR_OT_XORreal.smt2
             VIEW: {
                 lemmas {
                     equal-aborts: []
@@ -101,20 +101,20 @@ theorem GmwR_OT{
             }
         }
 
-        reduction GMWrealR_H1 GMWrealR_H2{
+        reduction GMWrealR_XORreal GMWrealR_XORideal{
             assumption Xor
 
-            map XorRealG GMWrealR_H1{
+            map XorRealG GMWrealR_XORreal{
                 otp: otp
             }
 
-            map XorIdealG GMWrealR_H2{
+            map XorIdealG GMWrealR_XORideal{
                 otp: otp
             }
         }
 
-        equivalence GMWrealR_H2 GMWidealR_OT{
-            invariant: ./theorem/invariantR_OT_H2.smt2
+        equivalence GMWrealR_XORideal GMWidealR_OTsim{
+            invariant: ./theorem/invariantR_OT_XORideal.smt2
             VIEW: {
                 lemmas {
                     equal-aborts: []

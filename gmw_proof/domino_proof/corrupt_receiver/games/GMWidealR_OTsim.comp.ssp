@@ -1,20 +1,19 @@
-composition GMWrealR_H1{
+composition GMWidealR_OTsim{
     const n: Integer;
     const otsim_r: fn Bool, Bool, Bool, Bits(n) -> Bits(n);
 
     instance bit = Bit{}
-    instance view = ViewR_H{
+    instance mod = ModR{
         params{
             n: n,
         }
     }
-    instance otp = XorReal{}
-    instance ot = OTidealR{
+    instance eval = Eval{}
+    instance sim = SimR{
         params{
             n: n,
         }
     }
-    instance otf = OTF{}
     instance otsim = OTsimR{
         params{
             n: n,
@@ -25,16 +24,19 @@ composition GMWrealR_H1{
         adversary: {
             SETx: bit,
             SETy: bit,
-            VIEW: view,
+            VIEW: mod,
         }
-        view:{
+        mod:{
+            EVAL: eval,
+            SIM: sim,
+        }
+        eval: {
             GETx: bit,
             GETy: bit,
-            OTP: otp,
-            OT: ot,
         }
-        ot: {
-            OTF: otf,
+        sim: {
+            GETy: bit,
+            GETz: eval,
             OTSIM: otsim,
         }
     }

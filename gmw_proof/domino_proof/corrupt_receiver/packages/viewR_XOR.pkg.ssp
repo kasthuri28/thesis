@@ -1,4 +1,4 @@
-package ViewR_H{
+package ViewR_XOR{
     params{
         n: Integer,
     }
