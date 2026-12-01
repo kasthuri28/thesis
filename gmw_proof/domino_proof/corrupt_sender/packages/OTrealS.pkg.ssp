@@ -1,21 +1,17 @@
 package OTrealS{ /* Abstract (semi-honest) OT protocol, corrupted sender.
                     An execution of the protocol on sender input (s00..s11), receiver input (m0, m1)
                     and protocol randomness r is described only by
-                      - otout:    the receiver's output,
                       - otview_s: the sender's view (its input, randomness and incoming messages).
+                    The receiver's output is not returned: the OT is assumed to be perfectly correct,
+                    so the receiver's output s_{m0 m1} is computed by the caller.
                     No concrete construction is fixed. */
     params{
         n: Integer,
-        otout: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bool,
         otview_s: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n),
     }
 
-    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (Bool, Bits(n)){
+    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> Bits(n){
         r <-$ Bits(n) sample-name r;
-
-        output <- otout(s00, s01, s10, s11, m0, m1, r);
-        view <- otview_s(s00, s01, s10, s11, m0, m1, r);
-
-        return (output, view);
+        return otview_s(s00, s01, s10, s11, m0, m1, r);
     }
 }

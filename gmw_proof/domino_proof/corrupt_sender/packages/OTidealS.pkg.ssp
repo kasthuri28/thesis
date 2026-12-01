@@ -1,18 +1,16 @@
-package OTidealS{ /* Ideal OT, corrupted sender: the receiver gets its output from the ideal functionality,
-                     the sender's view is produced by the simulator from the sender's input only. */
+package OTidealS{ /* Ideal OT, corrupted sender: the sender's view is produced by the simulator
+                     from the sender's input only */
     params{
         n: Integer,
     }
 
     import oracles{
-        OTF(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> Bool /* ideal OT functionality */,
         OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> Bits(n),
     }
 
-    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (Bool, Bits(n)){
-        output <- invoke OTF(s00, s01, s10, s11, m0, m1);
+    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> Bits(n){
         view <- invoke OTSIM(s00, s01, s10, s11);
 
-        return (output, view);
+        return view;
     }
 }

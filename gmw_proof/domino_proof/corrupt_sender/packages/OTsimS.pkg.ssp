@@ -1,5 +1,5 @@
 package OTsimS{ /* Abstract OT simulator for a corrupted sender.
-                   It gets only the sender's input s00..s11, never the receiver's input (m0, m1). */
+                   It gets only the sender's input s00..s11 */
     params{
         n: Integer,
         otsim_s: fn Bool, Bool, Bool, Bool, Bits(n) -> Bits(n),

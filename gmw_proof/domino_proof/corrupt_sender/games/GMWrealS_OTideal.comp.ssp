@@ -13,7 +13,6 @@ composition GMWrealS_OTideal{
             n: n,
         }
     }
-    instance otf = OTF{}
     instance otsim = OTsimS{
         params{
             n: n,
@@ -33,7 +32,6 @@ composition GMWrealS_OTideal{
             OT: ot,
         }
         ot: {
-            OTF: otf,
             OTSIM: otsim,
         }
     }

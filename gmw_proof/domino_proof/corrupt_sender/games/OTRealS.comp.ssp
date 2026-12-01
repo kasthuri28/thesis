@@ -1,12 +1,10 @@
 composition OTRealS{
     const n: Integer;
-    const otout: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bool;
     const otview_s: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
 
     instance ot = OTrealS{
         params{
             n: n,
-            otout: otout,
             otview_s: otview_s,
         }
     }

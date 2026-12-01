@@ -1,26 +1,24 @@
 theorem GmwS_OT{
-    /* Abstract OT protocol: receiver output and sender view (otout, otview_s),
-       abstract OT simulator for a corrupted sender (otsim_s).
-       Assumption OTSec: the abstract OT protocol is secure against a corrupted sender. */
+    /* Abstract OT protocol: sender view (otview_s), abstract OT simulator for a corrupted sender (otsim_s).
+       The OT is assumed perfectly correct, so the receiver's output is computed in ViewS.
+       Assumption OTSec: the sender's view in the abstract OT protocol is simulatable (corrupted sender). */
     const n: Integer;
-    const otout: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bool;
     const otview_s: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
     const otsim_s: fn Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
 
-    instance GMWreal_OTreal = GMWrealS_OTreal{
+    instance GMWrealS_OTreal = GMWrealS_OTreal{
         params{
             n: n,
-            otout: otout,
             otview_s: otview_s,
         }
     }
-    instance GMWreal_OTideal = GMWrealS_OTideal{
+    instance GMWrealS_OTideal = GMWrealS_OTideal{
         params{
             n: n,
             otsim_s: otsim_s,
         }
     }
-    instance GMWideal_OTsim = GMWidealS_OTsim{
+    instance GMWidealS_OTsim = GMWidealS_OTsim{
         params{
             n: n,
             otsim_s: otsim_s,
@@ -30,7 +28,6 @@ theorem GmwS_OT{
     instance OTRealS = OTRealS{
         params{
             n: n,
-            otout: otout,
             otview_s: otview_s,
         }
     }
@@ -46,21 +43,20 @@ theorem GmwS_OT{
     }
 
     gamehops{
-        reduction GMWreal_OTreal GMWreal_OTideal{
+        reduction GMWrealS_OTreal GMWrealS_OTideal{
             assumption OTSec
 
-            map OTRealS GMWreal_OTreal{
+            map OTRealS GMWrealS_OTreal{
                 ot: ot
             }
 
-            map OTIdealS GMWreal_OTideal{
+            map OTIdealS GMWrealS_OTideal{
                 ot: ot
-                otf: otf
                 otsim: otsim
             }
         }
 
-        equivalence GMWreal_OTideal GMWideal_OTsim{
+        equivalence GMWrealS_OTideal GMWidealS_OTsim{
             invariant: ./theorem/invariantS_OT.smt2
             VIEW: {
                 lemmas {
