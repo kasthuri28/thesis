@@ -2,12 +2,10 @@ package Eval{
     state{
         z: Bool /* output */,
     }
-
     import oracles{
         GETx() -> Bool,
         GETy() -> Bool,
     }
-
     oracle EVAL(){
         x <- invoke GETx();
         y <- invoke GETy();

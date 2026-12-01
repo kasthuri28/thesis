@@ -1,10 +1,10 @@
-composition GMWrealC_OTreal{
+composition GMWrealS_OTreal{
     const n: Integer;
-    const gen: fn Bits(n) -> (Bits(n), Bits(n));
-    const ogen: fn Bits(n) -> (Bits(n), Bits(n));
+    const otout: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bool;
+    const otview_s: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
 
     instance bit = Bit{}
-    instance view = ViewC{
+    instance view = ViewS{
         params{
             n: n,
         }
@@ -12,8 +12,8 @@ composition GMWrealC_OTreal{
     instance ot = OTrealS{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
+            otout: otout,
+            otview_s: otview_s,
         }
     }
     compose {

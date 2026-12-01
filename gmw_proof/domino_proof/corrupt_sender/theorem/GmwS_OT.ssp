@@ -1,40 +1,43 @@
-theorem GmwC_OT{
-
+theorem GmwS_OT{
+    /* Abstract OT protocol: receiver output and sender view (otout, otview_s),
+       abstract OT simulator for a corrupted sender (otsim_s).
+       Assumption OTSec: the abstract OT protocol is secure against a corrupted sender. */
     const n: Integer;
-    const gen: fn Bits(n) -> (Bits(n), Bits(n));
-    const ogen: fn Bits(n) -> (Bits(n), Bits(n));
+    const otout: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bool;
+    const otview_s: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
+    const otsim_s: fn Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
 
-    instance GMWreal_OTreal = GMWrealC_OTreal{
+    instance GMWreal_OTreal = GMWrealS_OTreal{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
+            otout: otout,
+            otview_s: otview_s,
         }
     }
-    instance GMWreal_OTideal = GMWrealC_OTideal{
+    instance GMWreal_OTideal = GMWrealS_OTideal{
         params{
             n: n,
-            gen: gen,
+            otsim_s: otsim_s,
         }
     }
-    instance GMWideal_OTsim = GMWidealC_OTsim{
+    instance GMWideal_OTsim = GMWidealS_OTsim{
         params{
             n: n,
-            gen: gen,
+            otsim_s: otsim_s,
         }
     }
 
     instance OTRealS = OTRealS{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
+            otout: otout,
+            otview_s: otview_s,
         }
     }
     instance OTIdealS = OTIdealS{
         params{
             n: n,
-            gen: gen,
+            otsim_s: otsim_s,
         }
     }
 
@@ -52,12 +55,13 @@ theorem GmwC_OT{
 
             map OTIdealS GMWreal_OTideal{
                 ot: ot
+                otf: otf
                 otsim: otsim
             }
         }
 
         equivalence GMWreal_OTideal GMWideal_OTsim{
-            invariant: ./theorem/invariantC_OT.smt2
+            invariant: ./theorem/invariantS_OT.smt2
             VIEW: {
                 lemmas {
                     equal-aborts: []

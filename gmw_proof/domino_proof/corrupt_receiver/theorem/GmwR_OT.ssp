@@ -1,65 +1,56 @@
-theorem GmwA_OT{
+theorem GmwR_OT{
 
+    /* Abstract OT protocol: receiver output and receiver view (otout, otview_r),
+       abstract OT simulator for a corrupted receiver (otsim_r).
+       Assumption OTSec: the abstract OT protocol is secure against a corrupted receiver. */
     const n: Integer;
-    const gen: fn Bits(n) -> (Bits(n), Bits(n));
-    const ogen: fn Bits(n) -> (Bits(n), Bits(n));
-    const enc: fn Bits(n), Bool, Bits(n) -> Bits(n);
+    const otout: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bool;
+    const otview_r: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
+    const otsim_r: fn Bool, Bool, Bool, Bits(n) -> Bits(n);
 
-    instance GMWrealA_OTreal = GMWrealA_OTreal{
+    instance GMWrealR_OTreal = GMWrealR_OTreal{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
-            enc: enc,
+            otout: otout,
+            otview_r: otview_r,
         }
     }
-    instance GMWrealA_OTideal = GMWrealA_OTideal{
+    instance GMWrealR_OTideal = GMWrealR_OTideal{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
-            enc: enc,
+            otsim_r: otsim_r,
         }
     }
-    instance GMWrealA_H1 = GMWrealA_H1{
+    instance GMWrealR_H1 = GMWrealR_H1{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
-            enc: enc,
+            otsim_r: otsim_r,
         }
     }
-    instance GMWrealA_H2 = GMWrealA_H2{
+    instance GMWrealR_H2 = GMWrealR_H2{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
-            enc: enc,
+            otsim_r: otsim_r,
         }
     }
-    instance GMWidealA_OT = GMWidealA_OT{
+    instance GMWidealR_OT = GMWidealR_OT{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
-            enc: enc,
+            otsim_r: otsim_r,
         }
     }
 
     instance OTRealR = OTRealR{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
-            enc: enc,
+            otout: otout,
+            otview_r: otview_r,
         }
     }
     instance OTIdealR = OTIdealR{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
-            enc: enc,
+            otsim_r: otsim_r,
         }
     }
     instance XorRealG = XorRealG{}
@@ -71,22 +62,22 @@ theorem GmwA_OT{
     }
 
     gamehops{
-        reduction GMWrealA_OTreal GMWrealA_OTideal{
+        reduction GMWrealR_OTreal GMWrealR_OTideal{
             assumption OTSec
 
-            map OTRealR GMWrealA_OTreal{
+            map OTRealR GMWrealR_OTreal{
                 ot: ot
             }
 
-            map OTIdealR GMWrealA_OTideal{
+            map OTIdealR GMWrealR_OTideal{
                 ot: ot
                 otf: otf
                 otsim: otsim
             }
         }
 
-        equivalence GMWrealA_OTideal GMWrealA_H1{
-            invariant: ./theorem/invariantA_OT_H1.smt2
+        equivalence GMWrealR_OTideal GMWrealR_H1{
+            invariant: ./theorem/invariantR_OT_H1.smt2
             VIEW: {
                 lemmas {
                     equal-aborts: []
@@ -110,20 +101,20 @@ theorem GmwA_OT{
             }
         }
 
-        reduction GMWrealA_H1 GMWrealA_H2{
+        reduction GMWrealR_H1 GMWrealR_H2{
             assumption Xor
 
-            map XorRealG GMWrealA_H1{
+            map XorRealG GMWrealR_H1{
                 otp: otp
             }
 
-            map XorIdealG GMWrealA_H2{
+            map XorIdealG GMWrealR_H2{
                 otp: otp
             }
         }
 
-        equivalence GMWrealA_H2 GMWidealA_OT{
-            invariant: ./theorem/invariantA_OT_H2.smt2
+        equivalence GMWrealR_H2 GMWidealR_OT{
+            invariant: ./theorem/invariantR_OT_H2.smt2
             VIEW: {
                 lemmas {
                     equal-aborts: []

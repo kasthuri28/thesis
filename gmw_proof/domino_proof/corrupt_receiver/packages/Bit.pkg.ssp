@@ -1,7 +1,7 @@
 package Bit{
     state{
-        x: Bool /* input 2 bit for party P1 */,
-        y: Bool /* input 2 bit for party P2 */,
+        x: Bool /* input 2 bit for S */,
+        y: Bool /* input 2 bit for R */,
     }
 
     oracle SETx(in: Bool){

@@ -1,0 +1,66 @@
+package SimS{
+    params{
+        n: Integer,
+    }
+
+    import oracles{
+        GETx() -> Bool,
+        OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> Bits(n),
+    }
+
+    /* Simulator for the corrupted sender S: gets only S's input x (S has no output). */
+    oracle SIM() -> (Bool /* x */, Bool /* x2 */, Bool /* y1 */,
+                     Bool /* w11 */, Bool /* w31 */, Bool /* w51 */,
+                     Bits(n) /* V1 */,
+                     Bits(n) /* V3 */,
+                     Bits(n) /* V5 */){
+        x <- invoke GETx();
+
+        /* Phase 1: input sharing */
+        x2 <-$ Bool sample-name x2; /* S, sent to R */
+        x1 <- (x xor x2);
+
+        y1 <-$ Bool sample-name y1; /* R, sent to S */
+
+        /* Layer 1 */
+        /* G1: s_ij = w11 ⊕ (x1 ⊕ i)(y1 ⊕ j) */
+        w11 <-$ Bool sample-name w11;
+        v1 <- invoke OTSIM((w11 xor (x1 and y1)),
+                           (w11 xor (x1 and y1) xor x1),
+                           (w11 xor (x1 and y1) xor y1),
+                           (w11 xor (x1 and y1) xor x1 xor y1 xor true));
+        /* G2: local XOR */
+        w21 <- (x1 xor y1);
+
+        /* Layer 2 */
+        /* G3: s_ij = w31 ⊕ (w11 ⊕ i)(w21 ⊕ j) */
+        w31 <-$ Bool sample-name w31;
+        v3 <- invoke OTSIM((w31 xor (w11 and w21)),
+                           (w31 xor (w11 and w21) xor w11),
+                           (w31 xor (w11 and w21) xor w21),
+                           (w31 xor (w11 and w21) xor w11 xor w21 xor true));
+        /* G4: local XOR */
+        w41 <- (w11 xor w21);
+
+        /* Layer 3 */
+        /* G5: s_ij = w51 ⊕ (w31 ⊕ i)(w41 ⊕ j) */
+        w51 <-$ Bool sample-name w51;
+        v5 <- invoke OTSIM((w51 xor (w31 and w41)),
+                           (w51 xor (w31 and w41) xor w31),
+                           (w51 xor (w31 and w41) xor w41),
+                           (w51 xor (w31 and w41) xor w31 xor w41 xor true));
+
+        return (x, x2, y1, w11, w31, w51, v1, v3, v5);
+    }
+}
+
+/* So, usually, the model for the real protocol contains real protocol messages for everything. In a first game-hop, one "idealizes" the OT part, i.e., the OT sub-protocol is replaced by an ideal functionality + a simulator. 
+The simulator is necessary because the view which the adversary gets contains OT protocol messages and randomness in the real game, and if they disappear in a game-hop, then things would be easily distinguishable. 
+So, now, we have a game which looks similar to your "real game", except that there is a simulator for the OT messages in addition.
+However, if the simulator packages is "on the very left" of the game, then one can ignore it for the last game-hop.
+This is because if Real and Ideal are equal, then also Sim --> Real and Sim --> Ideal are equal.
+So, what you proved might exactly prove what one needs to prove, because Sim is just a modifier in front of the game.
+The reason that I call this "pushing a package into the adversary" is as follows:
+We want to prove that Pr[A --> Sim --> Real] = Pr[A --> Sim --> Ideal]. 
+We usually prove this by "cutting off the adversary A" and prove that Sim --> Real and Sim --> Ideal behave the same.
+But instead, we can also "make the adversary larger" and cut off A --> Sim instead of just A.*/

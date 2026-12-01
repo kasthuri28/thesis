@@ -1,33 +1,12 @@
-package OTsimS{
+package OTsimS{ /* Abstract OT simulator for a corrupted sender.
+                   It gets only the sender's input s00..s11, never the receiver's input (m0, m1). */
     params{
         n: Integer,
-        gen: fn Bits(n) -> (Bits(n), Bits(n)) /* Gen(1^n) -> (pk, sk) */,
+        otsim_s: fn Bool, Bool, Bool, Bool, Bits(n) -> Bits(n),
     }
 
-    /* Sim gets only the sender's input s00..s11, never the receiver's choice.
-       All four keys come from gen*/
-
-    oracle OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> (
-            Bool, Bool, Bool, Bool,
-            Bits(n), Bits(n), Bits(n), Bits(n),
-            Bits(n), Bits(n), Bits(n), Bits(n)){
-        k00 <-$ Bits(n) sample-name k00;
-        k01 <-$ Bits(n) sample-name k01;
-        k10 <-$ Bits(n) sample-name k10;
-        k11 <-$ Bits(n) sample-name k11;
-
-        (pk00, sk00) <- parse gen(k00);
-        (pk01, sk01) <- parse gen(k01);
-        (pk10, sk10) <- parse gen(k10);
-        (pk11, sk11) <- parse gen(k11);
-
-        e00 <-$ Bits(n) sample-name e00;
-        e01 <-$ Bits(n) sample-name e01;
-        e10 <-$ Bits(n) sample-name e10;
-        e11 <-$ Bits(n) sample-name e11;
-
-        return (s00, s01, s10, s11,
-                pk00, pk01, pk10, pk11,
-                e00, e01, e10, e11);
+    oracle OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> Bits(n){
+        r <-$ Bits(n) sample-name r;
+        return otsim_s(s00, s01, s10, s11, r);
     }
 }

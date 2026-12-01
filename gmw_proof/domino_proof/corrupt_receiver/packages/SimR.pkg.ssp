@@ -1,0 +1,52 @@
+package SimR{
+    params{
+        n: Integer,
+    }
+
+    import oracles{
+        GETy() -> Bool,
+        GETz() -> Bool,
+        OTSIM(m0: Bool, m1: Bool, output: Bool) -> Bits(n),
+    }
+
+    /* Simulator for the corrupted receiver R: gets only R's input y and output z. */
+    oracle SIM() -> (Bool /* y */, Bool /* y1 */, Bool /* x2 */,
+                     Bool /* w12 */, Bool /* w32 */, Bool /* w52 */,
+                     Bool /* w51 */, Bool /* z */,
+                     Bits(n) /* V1 */,
+                     Bits(n) /* V3 */,
+                     Bits(n) /* V5 */){
+        y <- invoke GETy();
+        z <- invoke GETz();
+
+        /* Phase 1: input sharing */
+        y1 <-$ Bool sample-name y1; /* R, sent to S */
+        y2 <- (y xor y1);
+
+        x2 <-$ Bool sample-name x2; /* S, sent to R */
+
+        /* Layer 1 */
+        /* G1: R's OT output is uniform */
+        w12 <-$ Bool sample-name u1;
+        v1 <- invoke OTSIM(x2, y2, w12);
+        /* G2: local XOR */
+        w22 <- (x2 xor y2);
+
+        /* Layer 2 */
+        /* G3 */
+        w32 <-$ Bool sample-name u3;
+        v3 <- invoke OTSIM(w12, w22, w32);
+        /* G4: local XOR */
+        w42 <- (w12 xor w22);
+
+        /* Layer 3 */
+        /* G5 */
+        w52 <-$ Bool sample-name u5;
+        v5 <- invoke OTSIM(w32, w42, w52);
+
+        /* Phase 3: S's share w51 is fixed by the output */
+        w51 <- (z xor w52);
+
+        return (y, y1, x2, w12, w32, w52, w51, z, v1, v3, v5);
+    }
+}

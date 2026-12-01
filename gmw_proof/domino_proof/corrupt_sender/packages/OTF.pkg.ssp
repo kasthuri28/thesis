@@ -1,5 +1,5 @@
-package OT{
-   oracle OT(s00: Bool,s01: Bool,s10: Bool,s11: Bool,m0: Bool,m1: Bool) -> Bool{
+package OTF{
+   oracle OTF(s00: Bool,s01: Bool,s10: Bool,s11: Bool,m0: Bool,m1: Bool) -> Bool{
         if m0{
             if m1{
                 return s11;

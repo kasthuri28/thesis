@@ -1,30 +1,26 @@
-composition GMWrealA_H2{
+composition GMWrealS_OTideal{
     const n: Integer;
-    const gen: fn Bits(n) -> (Bits(n), Bits(n));
-    const ogen: fn Bits(n) -> (Bits(n), Bits(n));
-    const enc: fn Bits(n), Bool, Bits(n) -> Bits(n);
+    const otsim_s: fn Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
 
     instance bit = Bit{}
-    instance view = ViewA_H{
+    instance view = ViewS{
         params{
             n: n,
         }
     }
-    instance otp = XorIdeal{}
-    instance ot = OTidealR{
+    instance ot = OTidealS{
         params{
             n: n,
         }
     }
-    instance otf = OT{}
-    instance otsim = OTsimR{
+    instance otf = OTF{}
+    instance otsim = OTsimS{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
-            enc: enc,
+            otsim_s: otsim_s,
         }
     }
+
     compose {
         adversary: {
             SETx: bit,
@@ -34,11 +30,10 @@ composition GMWrealA_H2{
         view:{
             GETx: bit,
             GETy: bit,
-            OTP: otp,
             OT: ot,
         }
         ot: {
-            OTF: OT of otf,
+            OTF: otf,
             OTSIM: otsim,
         }
     }

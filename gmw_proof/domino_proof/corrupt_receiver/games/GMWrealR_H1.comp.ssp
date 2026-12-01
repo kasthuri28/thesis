@@ -1,11 +1,9 @@
-composition GMWrealA_H1{
+composition GMWrealR_H1{
     const n: Integer;
-    const gen: fn Bits(n) -> (Bits(n), Bits(n));
-    const ogen: fn Bits(n) -> (Bits(n), Bits(n));
-    const enc: fn Bits(n), Bool, Bits(n) -> Bits(n);
+    const otsim_r: fn Bool, Bool, Bool, Bits(n) -> Bits(n);
 
     instance bit = Bit{}
-    instance view = ViewA_H{
+    instance view = ViewR_H{
         params{
             n: n,
         }
@@ -16,13 +14,11 @@ composition GMWrealA_H1{
             n: n,
         }
     }
-    instance otf = OT{}
+    instance otf = OTF{}
     instance otsim = OTsimR{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
-            enc: enc,
+            otsim_r: otsim_r,
         }
     }
     compose {
@@ -38,7 +34,7 @@ composition GMWrealA_H1{
             OT: ot,
         }
         ot: {
-            OTF: OT of otf,
+            OTF: otf,
             OTSIM: otsim,
         }
     }

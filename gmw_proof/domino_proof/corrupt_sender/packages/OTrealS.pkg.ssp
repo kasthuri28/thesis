@@ -1,54 +1,21 @@
-package OTrealS{ /* This is for getting the OT transcript while running the construction with key samplability and CPA.
-                    The sender's view is its input (s00..s11), its randomness (e00..e11) and the receiver's message (pk00..pk11). */
+package OTrealS{ /* Abstract (semi-honest) OT protocol, corrupted sender.
+                    An execution of the protocol on sender input (s00..s11), receiver input (m0, m1)
+                    and protocol randomness r is described only by
+                      - otout:    the receiver's output,
+                      - otview_s: the sender's view (its input, randomness and incoming messages).
+                    No concrete construction is fixed. */
     params{
         n: Integer,
-        gen: fn Bits(n) -> (Bits(n), Bits(n)) /* Gen(1^n) -> (pk, sk) */,
-        ogen: fn Bits(n) -> (Bits(n), Bits(n)) /* oGen(1^n) -> (pk, r) */,
-        /* enc: fn Bits(n), Bool, Bits(n) -> Bits(n) Enc(pk, m; r) -> cipher_text, */
+        otout: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bool,
+        otview_s: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n),
     }
-    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (
-            Bool, Bool, Bool, Bool,
-            Bits(n), Bits(n), Bits(n), Bits(n),
-            Bits(n), Bits(n), Bits(n), Bits(n)){
 
-        k00 <-$ Bits(n) sample-name k00;
-        k01 <-$ Bits(n) sample-name k01;
-        k10 <-$ Bits(n) sample-name k10;
-        k11 <-$ Bits(n) sample-name k11;
+    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (Bool, Bits(n)){
+        r <-$ Bits(n) sample-name r;
 
-        (pk00, r00) <- parse ogen(k00); 
-        (pk01, r01) <- parse ogen(k01);
-        (pk10, r10) <- parse ogen(k10);
-        (pk11, r11) <- parse ogen(k11);
+        output <- otout(s00, s01, s10, s11, m0, m1, r);
+        view <- otview_s(s00, s01, s10, s11, m0, m1, r);
 
-        if m0{
-            if m1{
-                (pk11, sk11) <- parse gen(k11);
-            } else {
-                (pk10, sk10) <- parse gen(k10);
-            }
-        }
-        else{
-            if m1{
-                (pk01, sk01) <- parse gen(k01);
-            } else {
-                (pk00, sk00) <- parse gen(k00);
-            }
-        }
-
-        /* sender encrypts message with public key */
-        e00 <-$ Bits(n) sample-name e00;
-        e01 <-$ Bits(n) sample-name e01;
-        e10 <-$ Bits(n) sample-name e10;
-        e11 <-$ Bits(n) sample-name e11;
-
-        /* this is actually not needed, but we keep it for the sake of the view
-        c00 <- enc(pk00, s00, e00);
-        c01 <- enc(pk01, s01, e01);
-        c10 <- enc(pk10, s10, e10);
-        c11 <- enc(pk11, s11, e11); */
-
-        return (s00, s01, s10, s11, pk00, pk01, pk10, pk11,
-                     e00, e01, e10, e11);
+        return (output, view);
     }
 }

@@ -1,0 +1,23 @@
+package ModS{
+    params{
+        n: Integer,
+    }
+
+    import oracles{
+        EVAL(),
+        SIM() -> (Bool, Bool, Bool, Bool, Bool, Bool,
+                  Bits(n) /* V1 */,
+                  Bits(n) /* V3 */,
+                  Bits(n) /* V5 */),
+    }
+
+    oracle VIEW() -> (Bool, Bool, Bool, Bool, Bool, Bool,
+                      Bits(n) /* V1 */,
+                      Bits(n) /* V3 */,
+                      Bits(n) /* V5 */){
+        invoke EVAL();
+
+        res <- invoke SIM();
+        return res;
+    }
+}

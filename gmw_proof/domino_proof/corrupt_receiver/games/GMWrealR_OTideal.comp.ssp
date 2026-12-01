@@ -1,27 +1,25 @@
-composition GMWrealC_OTideal{
+composition GMWrealR_OTideal{
     const n: Integer;
-    const gen: fn Bits(n) -> (Bits(n), Bits(n));
+    const otsim_r: fn Bool, Bool, Bool, Bits(n) -> Bits(n);
 
     instance bit = Bit{}
-
-    instance view = ViewC{
+    instance view = ViewR{
         params{
             n: n,
         }
     }
-    instance ot = OTidealS{
+    instance ot = OTidealR{
         params{
             n: n,
         }
     }
-
-    instance otsim = OTsimS{
+    instance otf = OTF{}
+    instance otsim = OTsimR{
         params{
             n: n,
-            gen: gen,
+            otsim_r: otsim_r,
         }
     }
-    
     compose {
         adversary: {
             SETx: bit,
@@ -34,6 +32,7 @@ composition GMWrealC_OTideal{
             OT: ot,
         }
         ot: {
+            OTF: otf,
             OTSIM: otsim,
         }
     }

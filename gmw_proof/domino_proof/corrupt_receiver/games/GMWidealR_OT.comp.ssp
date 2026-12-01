@@ -1,17 +1,15 @@
-composition GMWidealA_OT{
+composition GMWidealR_OT{
     const n: Integer;
-    const gen: fn Bits(n) -> (Bits(n), Bits(n));
-    const ogen: fn Bits(n) -> (Bits(n), Bits(n));
-    const enc: fn Bits(n), Bool, Bits(n) -> Bits(n);
+    const otsim_r: fn Bool, Bool, Bool, Bits(n) -> Bits(n);
 
     instance bit = Bit{}
-    instance mod = ModA{
+    instance mod = ModR{
         params{
             n: n,
         }
     }
     instance eval = Eval{}
-    instance sim = SimA{
+    instance sim = SimR{
         params{
             n: n,
         }
@@ -19,9 +17,7 @@ composition GMWidealA_OT{
     instance otsim = OTsimR{
         params{
             n: n,
-            gen: gen,
-            ogen: ogen,
-            enc: enc,
+            otsim_r: otsim_r,
         }
     }
     compose {
@@ -39,7 +35,8 @@ composition GMWidealA_OT{
             GETy: bit,
         }
         sim: {
-            GETx: bit,
+            GETy: bit,
+            GETz: eval,
             OTSIM: otsim,
         }
     }
