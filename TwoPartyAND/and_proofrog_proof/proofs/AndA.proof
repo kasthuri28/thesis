@@ -1,0 +1,20 @@
+// A proof file assembles the three files you just wrote into a game-hopping argument.
+
+import '../schemes/And.scheme';
+import '../games/AndA.game';
+
+proof:
+
+let:
+    Int n;
+    And and = And(n);
+
+// having assume or theorem in comments in proof causes error to when opening inline file
+assume:
+
+theorem:
+    AndA(and);
+
+games:
+    AndA(and).Real against AndA(and).Adversary;    
+    AndA(and).Ideal against AndA(and).Adversary;   

@@ -1,0 +1,13 @@
+// declares what sets and methods a cryptographic scheme must provide, 
+// without saying anything about how those methods work
+
+Primitive TwoPartyAND(Int n) {
+    // field n: makes the parameter n readable from games as and.n
+    Int n = n;
+
+    [BitString<n>, BitString<n>, Bool] ViewA(Bool bA, Bool bC);
+    [BitString<n>, BitString<n>, Bool] SimA(Bool bA, Bool b);
+
+    [BitString<n>, BitString<n>, BitString<n>, Bool] ViewC(Bool bA, Bool bC);
+    [BitString<n>, BitString<n>, BitString<n>, Bool] SimC(Bool bC, Bool b);
+}

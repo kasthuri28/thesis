@@ -1,0 +1,24 @@
+// One-time pad games with an input bit: A's message in the AND protocol.
+// Real: k if b, k + r (fresh r) otherwise.  Ideal: k.
+// Assumption OTPgames: Real ~ Ideal (holds perfectly, by the one-time pad).
+
+Game Real(Int n) {
+    BitString<n> OTP(Bool b) {
+        BitString<n> k <- BitString<n>;
+        BitString<n> out = k;
+        if (!b) {
+            BitString<n> r <- BitString<n>;
+            out = k + r;
+        }
+        return out;
+    }
+}
+
+Game Ideal(Int n) {
+    BitString<n> OTP(Bool b) {
+        BitString<n> k <- BitString<n>;
+        return k;
+    }
+}
+
+export as OTPgames;

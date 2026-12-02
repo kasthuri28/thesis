@@ -1,0 +1,19 @@
+import '../primitives/TwoPartyAND.primitive';
+
+// n is not a parameter here: the game reads it from the protocol object as
+// and.n (declared as the field `Int n = n;` in TwoPartyAND). It is fixed when
+// the proof creates the protocol (And(n)), before the adversary runs.
+Game Real(TwoPartyAND and) {
+    [BitString<and.n>, BitString<and.n>, Bool] VIEW(Bool bA, Bool bC) {
+        return and.ViewA(bA, bC);
+    }
+}
+
+Game Ideal(TwoPartyAND and) {
+    [BitString<and.n>, BitString<and.n>, Bool] VIEW(Bool bA, Bool bC) {
+        Bool b = bA && bC;
+        return and.SimA(bA, b);
+    }
+}
+
+export as AndA;

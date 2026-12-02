@@ -1,0 +1,42 @@
+// Security against a corrupted C.
+//   AndC.Real                        = OTPgames.Real  compose RReal  (equivalence)
+//   OTPgames.Real  compose RReal     ~ OTPgames.Ideal compose RReal  (assumption OTPgames)
+//   OTPgames.Ideal compose RReal     = AndC.Ideal                    (equivalence)
+
+import '../schemes/And.scheme';
+import '../games/AndC.game';
+import '../games/OTP.game';
+
+// RReal runs C's view of the protocol, but obtains A's message rAC from the
+// OTP oracle. challenger refers to the game that the reduction is composed with.
+Reduction RReal(And and) compose OTPgames(and.n) against AndC(and).Adversary {
+    [BitString<and.n>, BitString<and.n>, BitString<and.n>, Bool] VIEW(Bool bA, Bool bC) {
+        BitString<and.n> rC <- BitString<and.n>;
+        BitString<and.n> rAC = challenger.OTP(bA);
+        BitString<and.n> rCA = rAC + rC;
+        if (!bC) {
+            BitString<and.n> r2 <- BitString<and.n>;
+            rCA = rCA + r2;
+        }
+        Bool b = bA && bC;
+        return [rC, rAC, rCA, b];
+    }
+}
+
+proof:
+
+let:
+    Int n;
+    And and = And(n);
+
+assume:
+    OTPgames(n);
+
+theorem:
+    AndC(and);
+
+games:
+    AndC(and).Real against AndC(and).Adversary;                     // ANDrealC
+    OTPgames(n).Real  compose RReal(and) against AndC(and).Adversary;  // ANDrealC_XORreal
+    OTPgames(n).Ideal compose RReal(and) against AndC(and).Adversary;  // ANDrealC_XORideal (assumption)
+    AndC(and).Ideal against AndC(and).Adversary;                    // ANDidealC

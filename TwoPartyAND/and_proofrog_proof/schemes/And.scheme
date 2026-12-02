@@ -1,0 +1,61 @@
+// abstract XOR(x, y) is the built-in  x + y  on BitString<n>
+// BitString<lambda> is the built-in type of bit strings of length exactly lambda
+
+
+import '../primitives/TwoPartyAND.primitive';
+
+Scheme And(Int n) extends TwoPartyAND {
+    Int n = n;
+
+    [BitString<n>, BitString<n>, Bool] ViewA(Bool bA, Bool bC) {
+        // <- operator is uniform random sampling
+        BitString<n> rA <- BitString<n>;
+        BitString<n> rAC = rA;
+        if (!bA) {
+            BitString<n> r <- BitString<n>;
+            rAC = rA + r; // no need for xor abstract
+        }
+        Bool b = bA && bC;
+        return [rA, rAC, b];
+    }
+    
+    [BitString<n>, BitString<n>, Bool] SimA(Bool bA, Bool b) {
+        BitString<n> rA <- BitString<n>;
+        BitString<n> rAC = rA;
+        if (!bA) {
+            BitString<n> r <- BitString<n>;
+            rAC = rA + r;
+        }
+        return [rA, rAC, b];
+    }
+
+    [BitString<n>, BitString<n>, BitString<n>, Bool] ViewC(Bool bA, Bool bC) {
+        BitString<n> rA <- BitString<n>;
+        BitString<n> rC <- BitString<n>;
+
+        BitString<n> rAC = rA;
+
+        if (!bA) {
+            BitString<n> r <- BitString<n>;
+            rAC = rA + r;
+        }
+        BitString<n> rCA = rAC + rC;
+        if (!bC) {
+            BitString<n> r2 <- BitString<n>;
+            rCA = rCA + r2;
+        }
+        Bool b = bA && bC;
+        return [rC, rAC, rCA, b];
+    }
+
+    [BitString<n>, BitString<n>, BitString<n>, Bool] SimC(Bool bC, Bool b) {
+        BitString<n> rC <- BitString<n>;
+        BitString<n> rAC <- BitString<n>; // uniform: C never sees rA
+        BitString<n> rCA = rAC + rC;
+        if (!bC) {
+            BitString<n> r2 <- BitString<n>;
+            rCA = rCA + r2;
+        }
+        return [rC, rAC, rCA, b];
+    }
+}
