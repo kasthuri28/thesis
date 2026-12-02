@@ -5,7 +5,6 @@ composition XorIdealG{
     instance otp = XorIdeal{
         params{
             n: n,
-            XOR: XOR,
         }
     }
 

@@ -3,36 +3,27 @@ package ViewC{
         n: Integer,
         XOR: fn Bits(n), Bits(n) -> Bits(n),
     }
-    
     import oracles{
         GETA() -> Bool,
         GETC() -> Bool,
     }
-
     oracle VIEW() -> (Bits(n), Bits(n), Bits(n), Bool){
         bA <- invoke GETA();
         bC <- invoke GETC();
-
-
         rA <-$ Bits(n) sample-name rA;
         rC <-$ Bits(n) sample-name rC;
-
         if bA{
-            rAC <- rA;      
+            rAC <- rA;
         }else{
-            r <-$ Bits(n) sample-name rACC;
-            rAC <- XOR(rA, r);
+            s <-$ Bits(n) sample-name rACC;
+            rAC <- XOR(rA, s);
         }
-
-        if bC{
-            rCA <-  XOR(rAC, rC);
-        }else{
-            r <-$ Bits(n) sample-name rCA;
-            rCA <-  XOR(rAC, r);
+        rCA <- XOR(rAC, rC);
+        if not bC{
+            s <-$ Bits(n) sample-name rCA;
+            rCA <- XOR(rCA, s);
         }
-
         b <- (bA and bC);
-
-        return (rC,rAC, rCA, b);
+        return (rC, rAC, rCA, b);
     }
 }

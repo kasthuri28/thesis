@@ -3,13 +3,14 @@ package XorReal{
         n: Integer,
         XOR: fn Bits(n), Bits(n) -> Bits(n),
     }
-    
-    oracle OTP(c: Bool, r: Bits(n)) -> Bits(n){
+    /* A's message: rAC = k if bA = 1, k XOR s (fresh s) if bA = 0 */
+    oracle OTP(bA: Bool) -> Bits(n){
         k <-$ Bits(n) sample-name k;
-        if c{
-            return XOR(k, r);
-        } else{
+        if bA{
             return k;
+        }else{
+            s <-$ Bits(n) sample-name s;
+            return XOR(k, s);
         }
     }
 }

@@ -1,4 +1,6 @@
-composition ANDidealC_H2{
+composition ANDrealC_XORideal
+{
+   
     const n: Integer;
     const XOR: fn Bits(n), Bits(n) -> Bits(n);
 
@@ -7,26 +9,15 @@ composition ANDidealC_H2{
             n: n,
         }
     }
-    instance eval = Eval{
-        params{
-            n: n,
-        }
-    }
-    instance sim1 = SimC1{
+    instance view_xor = ViewC_XOR{
         params{
             n: n,
             XOR: XOR,
-        }
-    }
-    instance mod = ModC{
-        params{
-            n: n,
         }
     }
     instance otp = XorIdeal{
         params{
             n: n,
-            XOR: XOR,
         }
     }
 
@@ -34,19 +25,11 @@ composition ANDidealC_H2{
         adversary: {
             SETA: bit,
             SETC: bit,
-            VIEW: mod,
+            VIEW: view_xor,
         }
-        mod:{
-            EVAL: eval,
-            SIM: sim1,
-        }
-        eval: {
+        view_xor:{
             GETA: bit,
             GETC: bit,
-        }
-        sim1: {
-            GETC: bit,
-            GETb: eval,
             OTP: otp,
         }
     }
