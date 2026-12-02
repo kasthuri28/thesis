@@ -1,0 +1,20 @@
+// Security against a corrupted sender S: S's view in the real protocol vs the simulator on x.
+
+import '../primitives/TwoPartyGMW.primitive';
+
+// Domino: GMWrealS_OTreal
+Game Real(TwoPartyGMW gmw) {
+    [Bool, Bool, Bool, Bool, Bool, Bool, BitString<gmw.n>, BitString<gmw.n>, BitString<gmw.n>] VIEW(Bool x, Bool y) {
+        return gmw.ViewS(x, y);
+    }
+}
+
+// Domino: GMWidealS_OTsim. S has no output, so f(x, y) (Domino: EVAL) never reaches the
+// simulator and is left out; the simulator gets only S's input x.
+Game Ideal(TwoPartyGMW gmw) {
+    [Bool, Bool, Bool, Bool, Bool, Bool, BitString<gmw.n>, BitString<gmw.n>, BitString<gmw.n>] VIEW(Bool x, Bool y) {
+        return gmw.SimS(x);
+    }
+}
+
+export as GMWS;

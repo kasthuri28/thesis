@@ -1,0 +1,11 @@
+// S's view: (x, x2, y1, w11, w31, w51, V1, V3, V5).
+
+Primitive TwoPartyGMW(Int n) {
+    Int n = n;
+
+    // Domino: ViewS
+    [Bool, Bool, Bool, Bool, Bool, Bool, BitString<n>, BitString<n>, BitString<n>] ViewS(Bool x, Bool y);
+
+    // Domino: SimS
+    [Bool, Bool, Bool, Bool, Bool, Bool, BitString<n>, BitString<n>, BitString<n>] SimS(Bool x);
+}

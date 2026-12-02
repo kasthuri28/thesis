@@ -1,0 +1,11 @@
+// Abstract (4 1)-OT used by GMW against a corrupted sender S.
+
+Primitive OT(Int n) {
+    Int n = n;
+
+    // OTReal
+    BitString<n> ViewS(Bool s00, Bool s01, Bool s10, Bool s11, Bool m0, Bool m1);
+
+    // OTSim
+    BitString<n> SimS(Bool s00, Bool s01, Bool s10, Bool s11);
+}
