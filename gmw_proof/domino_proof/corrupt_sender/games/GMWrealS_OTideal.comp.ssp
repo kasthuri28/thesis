@@ -2,7 +2,6 @@ composition GMWrealS_OTideal{
     const n: Integer;
     const otsim_s: fn Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
 
-    instance bit = Bit{}
     instance view = ViewS{
         params{
             n: n,
@@ -22,13 +21,9 @@ composition GMWrealS_OTideal{
 
     compose {
         adversary: {
-            SETx: bit,
-            SETy: bit,
             VIEW: view,
         }
         view:{
-            GETx: bit,
-            GETy: bit,
             OT: ot,
         }
         ot: {

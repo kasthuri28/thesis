@@ -4,20 +4,22 @@ package ModS{
     }
 
     import oracles{
-        EVAL(),
-        SIM() -> (Bool, Bool, Bool, Bool, Bool, Bool,
+        FUNC(x: Bool, y: Bool) -> Bool,
+        SIM(x: Bool) -> (Bool, Bool, Bool, Bool, Bool, Bool,
                   Bits(n) /* V1 */,
                   Bits(n) /* V3 */,
                   Bits(n) /* V5 */),
     }
 
-    oracle VIEW() -> (Bool, Bool, Bool, Bool, Bool, Bool,
+    /* VIEW takes all the inputs as the arguments, z = FUNC(x, y) is R's output,
+       SIM takes only S's input x (S has no output) */
+    oracle VIEW(x: Bool, y: Bool) -> (Bool, Bool, Bool, Bool, Bool, Bool,
                       Bits(n) /* V1 */,
                       Bits(n) /* V3 */,
                       Bits(n) /* V5 */){
-        invoke EVAL();
+        z <- invoke FUNC(x, y);
 
-        res <- invoke SIM();
+        res <- invoke SIM(x);
         return res;
     }
 }

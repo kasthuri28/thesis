@@ -2,13 +2,12 @@ composition GMWidealS_OTsim{
     const n: Integer;
     const otsim_s: fn Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
 
-    instance bit = Bit{}
     instance mod = ModS{
         params{
             n: n,
         }
     }
-    instance eval = Eval{}
+    instance func = Func{}
     instance sim = SimS{
         params{
             n: n,
@@ -23,20 +22,13 @@ composition GMWidealS_OTsim{
 
     compose {
         adversary: {
-            SETx: bit,
-            SETy: bit,
             VIEW: mod,
         }
         mod:{
-            EVAL: eval,
+            FUNC: func,
             SIM: sim,
         }
-        eval: {
-            GETx: bit,
-            GETy: bit,
-        }
         sim: {
-            GETx: bit,
             OTSIM: otsim,
         }
     }

@@ -3,7 +3,6 @@ composition GMWrealR_OTreal{
     const otout: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bool;
     const otview_r: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
 
-    instance bit = Bit{}
     instance view = ViewR{
         params{
             n: n,
@@ -18,13 +17,9 @@ composition GMWrealR_OTreal{
     }
     compose {
         adversary: {
-            SETx: bit,
-            SETy: bit,
             VIEW: view,
         }
         view:{
-            GETx: bit,
-            GETy: bit,
             OT: ot,
         }
     }

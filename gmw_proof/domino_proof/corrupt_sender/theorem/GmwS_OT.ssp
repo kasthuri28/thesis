@@ -65,20 +65,6 @@ theorem GmwS_OT{
                     invariant: [no-abort]
                 }
             }
-            SETx: {
-                lemmas {
-                    equal-aborts: []
-                    same-output: [no-abort]
-                    invariant: [no-abort]
-                }
-            }
-            SETy: {
-                lemmas {
-                    equal-aborts: []
-                    same-output: [no-abort]
-                    invariant: [no-abort]
-                }
-            }
         }
     }
 }

@@ -28,22 +28,7 @@
     )
 )
 
-(define-fun randomness-mapping-SETx
-    ((id-0 SampleId) (id-1 SampleId) (offset-0 Int) (offset-1 Int))
-    Bool
-    false
-)
-
-(define-fun randomness-mapping-SETy
-    ((id-0 SampleId) (id-1 SampleId) (offset-0 Int) (offset-1 Int))
-    Bool
-    false
-)
-
 (define-state-relation invariant
     (state-left state-right)
-    (and
-        (= state-left.bit.x state-right.bit.x)
-        (= state-left.bit.y state-right.bit.y)
-    )
+    true
 )

@@ -4,8 +4,6 @@ package ViewR{
     }
 
     import oracles{
-        GETx() -> Bool,
-        GETy() -> Bool,
         OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (Bool, Bits(n)),
     }
 
@@ -19,15 +17,12 @@ package ViewR{
         OT returns (R's output, R's OT view). 
     */
 
-    oracle VIEW() -> (Bool /* y */, Bool /* y1 */, Bool /* x2 */,
+    oracle VIEW(x: Bool, y: Bool) -> (Bool /* y */, Bool /* y1 */, Bool /* x2 */,
                       Bool /* w12 */, Bool /* w32 */, Bool /* w52 */,
                       Bool /* w51 */, Bool /* z */,
                       Bits(n) /* V1 */,
                       Bits(n) /* V3 */,
                       Bits(n) /* V5 */){
-        x <- invoke GETx();
-        y <- invoke GETy();
-
         /* Phase 1: input sharing */
         x2 <-$ Bool sample-name x2; /* S, sent to R */
         x1 <- (x xor x2);

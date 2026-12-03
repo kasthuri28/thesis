@@ -4,8 +4,6 @@ package ViewS{
     }
 
     import oracles{
-        GETx() -> Bool,
-        GETy() -> Bool,
         OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> Bits(n),
     }
 
@@ -15,14 +13,11 @@ package ViewS{
        OT returns only S's OT view vk. The OT is assumed perfectly correct, so R's OT output
        is the selected sender message s_{m0 m1} and is computed here directly. */
 
-    oracle VIEW() -> (Bool /* x */, Bool /* x2 */, Bool /* y1 */,
+    oracle VIEW(x: Bool, y: Bool) -> (Bool /* x */, Bool /* x2 */, Bool /* y1 */,
                       Bool /* w11 */, Bool /* w31 */, Bool /* w51 */,
                       Bits(n) /* V1 */,
                       Bits(n) /* V3 */,
                       Bits(n) /* V5 */){
-        x <- invoke GETx();
-        y <- invoke GETy();
-
         /* Phase 1: input sharing */
         x2 <-$ Bool sample-name x2; /* S, sent to R */
         x1 <- (x xor x2);

@@ -2,7 +2,6 @@ composition GMWrealR_XORreal{
     const n: Integer;
     const otsim_r: fn Bool, Bool, Bool, Bits(n) -> Bits(n);
 
-    instance bit = Bit{}
     instance view = ViewR_XOR{
         params{
             n: n,
@@ -23,13 +22,9 @@ composition GMWrealR_XORreal{
     }
     compose {
         adversary: {
-            SETx: bit,
-            SETy: bit,
             VIEW: view,
         }
         view:{
-            GETx: bit,
-            GETy: bit,
             OTP: otp,
             OT: ot,
         }

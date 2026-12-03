@@ -4,21 +4,16 @@ package SimR{
     }
 
     import oracles{
-        GETy() -> Bool,
-        GETz() -> Bool,
         OTSIM(m0: Bool, m1: Bool, output: Bool) -> Bits(n),
     }
 
     /* Simulator for the corrupted receiver R: gets only R's input y and output z. */
-    oracle SIM() -> (Bool /* y */, Bool /* y1 */, Bool /* x2 */,
+    oracle SIM(y: Bool, z: Bool) -> (Bool /* y */, Bool /* y1 */, Bool /* x2 */,
                      Bool /* w12 */, Bool /* w32 */, Bool /* w52 */,
                      Bool /* w51 */, Bool /* z */,
                      Bits(n) /* V1 */,
                      Bits(n) /* V3 */,
                      Bits(n) /* V5 */){
-        y <- invoke GETy();
-        z <- invoke GETz();
-
         /* Phase 1: input sharing */
         y1 <-$ Bool sample-name y1; /* R, sent to S */
         y2 <- (y xor y1);

@@ -85,20 +85,6 @@ theorem GmwR_OT{
                     invariant: [no-abort]
                 }
             }
-            SETx: {
-                lemmas {
-                    equal-aborts: []
-                    same-output: [no-abort]
-                    invariant: [no-abort]
-                }
-            }
-            SETy: {
-                lemmas {
-                    equal-aborts: []
-                    same-output: [no-abort]
-                    invariant: [no-abort]
-                }
-            }
         }
 
         reduction GMWrealR_XORreal GMWrealR_XORideal{
@@ -116,20 +102,6 @@ theorem GmwR_OT{
         equivalence GMWrealR_XORideal GMWidealR_OTsim{
             invariant: ./theorem/invariantR_OT_XORideal.smt2
             VIEW: {
-                lemmas {
-                    equal-aborts: []
-                    same-output: [no-abort]
-                    invariant: [no-abort]
-                }
-            }
-            SETx: {
-                lemmas {
-                    equal-aborts: []
-                    same-output: [no-abort]
-                    invariant: [no-abort]
-                }
-            }
-            SETy: {
                 lemmas {
                     equal-aborts: []
                     same-output: [no-abort]
