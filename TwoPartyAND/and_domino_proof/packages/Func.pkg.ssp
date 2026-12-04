@@ -1,25 +1,7 @@
-package Eval{
-    params{
-        n: Integer,
-    }
-
-    state{
-        b: Bool /* output of the function AND */,
-    }
-
-    import oracles{
-        GETA() -> Bool,
-        GETC() -> Bool,
-    }
-
-    oracle EVAL(){
-        bA <- invoke GETA();
-        bC <- invoke GETC();
-
+package Func{
+    /* Ideal functionality: computes the output b = bA AND bC on the inputs bA and bC. */
+    oracle FUNC(bA: Bool, bC: Bool) -> Bool{
         b <- (bA and bC);
-    }
-
-    oracle GETb() -> Bool{
         return b;
     }
 }

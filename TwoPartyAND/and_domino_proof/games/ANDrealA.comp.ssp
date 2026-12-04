@@ -2,11 +2,6 @@ composition ANDrealA{
     const n: Integer;
     const XOR: fn Bits(n), Bits(n) -> Bits(n);
 
-     instance bit = Bit{
-        params{
-            n: n,
-        }
-    }
     instance view = ViewA{
         params{
             n: n,
@@ -15,13 +10,7 @@ composition ANDrealA{
     }
     compose {
         adversary: {
-            SETA: bit,
-            SETC: bit,
             VIEW: view,
-        }
-        view:{
-            GETA: bit,
-            GETC: bit,
         }
     }
 

@@ -4,14 +4,7 @@ package SimA{
         XOR: fn Bits(n), Bits(n) -> Bits(n),
     }
 
-    import oracles{
-        GETA() -> Bool,
-        GETb() -> Bool,
-    }
-
-    oracle SIM() -> (Bits(n), Bits(n), Bool){
-        bA <- invoke GETA();
-        b <- invoke GETb();
+    oracle SIM(bA: Bool, b: Bool) -> (Bits(n), Bits(n), Bool){
         rA <-$ Bits(n) sample-name rA; /* r1 */
 
         if bA{

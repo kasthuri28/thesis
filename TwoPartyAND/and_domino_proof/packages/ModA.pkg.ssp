@@ -4,14 +4,15 @@ package ModA{
     }
 
     import oracles{
-        EVAL(),
-        SIM() -> (Bits(n), Bits(n), Bool),
+        FUNC(bA: Bool, bC: Bool) -> Bool,
+        SIM(bA: Bool, b: Bool) -> (Bits(n), Bits(n), Bool),
     }
 
-    oracle VIEW() -> (Bits(n), Bits(n), Bool){
-        invoke EVAL();
+    /* VIEW takes all the inputs as the arguments, SIM takes only A's input bA and the output b = FUNC(bA, bC) */
+    oracle VIEW(bA: Bool, bC: Bool) -> (Bits(n), Bits(n), Bool){
+        b <- invoke FUNC(bA, bC);
 
-        res <- invoke SIM();
+        res <- invoke SIM(bA, b);
         return res;
     }
 }

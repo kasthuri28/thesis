@@ -2,16 +2,7 @@ composition ANDidealA{
     const n: Integer;
     const XOR: fn Bits(n), Bits(n) -> Bits(n);
 
-    instance bit = Bit{
-        params{
-            n: n,
-        }
-    }
-    instance eval = Eval{
-        params{
-            n: n,
-        }
-    }
+    instance func = Func{}
     instance sim = SimA{
         params{
             n: n,
@@ -25,24 +16,12 @@ composition ANDidealA{
     }
     compose {
         adversary: {
-            SETA: bit,
-            SETC: bit,
             VIEW: mod,
         }
         mod: {
-            EVAL: eval,
+            FUNC: func,
             SIM: sim,
         }
-        eval: {
-            GETA: bit,
-            GETC: bit,
-        }
-        sim: {
-            GETA: bit,
-            GETb: eval,
-        }
-
-
     }
 
 }

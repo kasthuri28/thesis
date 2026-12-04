@@ -3,13 +3,7 @@ package SimC{
         n: Integer,
         XOR: fn Bits(n), Bits(n) -> Bits(n),
     }
-    import oracles{
-        GETC() -> Bool,
-        GETb() -> Bool,
-    }
-    oracle SIM() -> (Bits(n), Bits(n), Bits(n), Bool){
-        bC <- invoke GETC();
-        b <- invoke GETb();
+    oracle SIM(bC: Bool, b: Bool) -> (Bits(n), Bits(n), Bits(n), Bool){
         rC <-$ Bits(n) sample-name rC;
         rAC <-$ Bits(n) sample-name rAC; /* uniform: C never sees rA */
         rCA <- XOR(rAC, rC);

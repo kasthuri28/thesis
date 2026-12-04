@@ -28,20 +28,6 @@ theorem AndA{
                     invariant: [no-abort]
                 }
             }
-            SETA: {
-                lemmas {
-                    same-output: [no-abort]
-                    equal-aborts: []
-                    invariant: [no-abort]
-                }
-            }
-            SETC: {
-                lemmas {
-                    same-output: [no-abort]
-                    equal-aborts: []
-                    invariant: [no-abort]
-                }
-            }
         } 
     }
 }  

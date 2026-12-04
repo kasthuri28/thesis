@@ -3,11 +3,6 @@ composition ANDrealC_XORreal
     const n: Integer;
     const XOR: fn Bits(n), Bits(n) -> Bits(n);
 
-    instance bit = Bit{
-        params{
-            n: n,
-        }
-    }
     instance view_xor = ViewC_XOR{
         params{
             n: n,
@@ -23,13 +18,9 @@ composition ANDrealC_XORreal
 
     compose {
         adversary: {
-            SETA: bit,
-            SETC: bit,
             VIEW: view_xor,
         }
         view_xor:{
-            GETA: bit,
-            GETC: bit,
             OTP: otp,
         }
     }

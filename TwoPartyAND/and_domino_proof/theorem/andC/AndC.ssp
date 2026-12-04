@@ -59,20 +59,6 @@ theorem AndC{
                     invariant: [no-abort]
                 }
             }
-            SETA: {
-                lemmas {
-                    equal-aborts: []
-                    same-output: [no-abort]
-                    invariant: [no-abort]
-                }
-            }
-            SETC: {
-                lemmas {
-                    equal-aborts: []
-                    same-output: [no-abort]
-                    invariant: [no-abort]
-                }
-            }
         }
 
         reduction ANDrealC_XORreal ANDrealC_XORideal {
@@ -84,20 +70,6 @@ theorem AndC{
         equivalence ANDrealC_XORideal ANDidealC{
             invariant: ./theorem/andC/invariantC-ideal.smt2
             VIEW: {
-                lemmas {
-                    equal-aborts: []
-                    same-output: [no-abort]
-                    invariant: [no-abort]
-                }
-            }
-            SETA: {
-                lemmas {
-                    equal-aborts: []
-                    same-output: [no-abort]
-                    invariant: [no-abort]
-                }
-            }
-            SETC: {
                 lemmas {
                     equal-aborts: []
                     same-output: [no-abort]

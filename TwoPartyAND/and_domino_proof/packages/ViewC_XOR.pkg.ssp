@@ -4,13 +4,9 @@ package ViewC_XOR{
         XOR: fn Bits(n), Bits(n) -> Bits(n),
     }
     import oracles{
-        GETA() -> Bool,
-        GETC() -> Bool,
         OTP(bA: Bool) -> Bits(n),
     }
-    oracle VIEW() -> (Bits(n), Bits(n), Bits(n), Bool){
-        bA <- invoke GETA();
-        bC <- invoke GETC();
+    oracle VIEW(bA: Bool, bC: Bool) -> (Bits(n), Bits(n), Bits(n), Bool){
         rC <-$ Bits(n) sample-name rC;
         rAC <- invoke OTP(bA); /* A's message, computed by the OTP package */
         rCA <- XOR(rAC, rC);
