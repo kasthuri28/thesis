@@ -1,13 +1,13 @@
 import '../primitives/TwoPartyAND.primitive';
 
 Game Real(TwoPartyAND and) {
-    [BitString<and.n>, BitString<and.n>, BitString<and.n>, Bool] VIEW(Bool bA, Bool bC) {
+    [BitString<and.n>, BitString<and.n>, BitString<and.n>, BitString<and.n>?] VIEW(Bool bA, Bool bC) {
         return and.ViewC(bA, bC);
     }
 }
 
 Game Ideal(TwoPartyAND and) {
-    [BitString<and.n>, BitString<and.n>, BitString<and.n>, Bool] VIEW(Bool bA, Bool bC) {
+    [BitString<and.n>, BitString<and.n>, BitString<and.n>, BitString<and.n>?] VIEW(Bool bA, Bool bC) {
         Bool b = bA && bC;
         return and.SimC(bC, b);
     }

@@ -5,9 +5,13 @@ Primitive TwoPartyAND(Int n) {
     // field n: makes the parameter n readable from games as and.n
     Int n = n;
 
-    [BitString<n>, BitString<n>, Bool] ViewA(Bool bA, Bool bC);
-    [BitString<n>, BitString<n>, Bool] SimA(Bool bA, Bool b);
+    // A view contains the party's randomness and incoming messages, not its output b = bA && bC.
+    // A party's mask (s for A, s' for C) is drawn only when its input bit is 0,
+    // so it is an optional value: None when the bit is 1.
 
-    [BitString<n>, BitString<n>, BitString<n>, Bool] ViewC(Bool bA, Bool bC);
-    [BitString<n>, BitString<n>, BitString<n>, Bool] SimC(Bool bC, Bool b);
+    [BitString<n>, BitString<n>, BitString<n>?] ViewA(Bool bA, Bool bC);
+    [BitString<n>, BitString<n>, BitString<n>?] SimA(Bool bA, Bool b);
+
+    [BitString<n>, BitString<n>, BitString<n>, BitString<n>?] ViewC(Bool bA, Bool bC);
+    [BitString<n>, BitString<n>, BitString<n>, BitString<n>?] SimC(Bool bC, Bool b);
 }

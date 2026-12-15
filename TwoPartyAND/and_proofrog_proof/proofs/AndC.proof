@@ -10,16 +10,17 @@ import '../games/OTP.game';
 // RReal runs C's view of the protocol, but obtains A's message rAC from the
 // OTP oracle. challenger refers to the game that the reduction is composed with.
 Reduction RReal(And and) compose OTPgames(and.n) against AndC(and).Adversary {
-    [BitString<and.n>, BitString<and.n>, BitString<and.n>, Bool] VIEW(Bool bA, Bool bC) {
+    [BitString<and.n>, BitString<and.n>, BitString<and.n>, BitString<and.n>?] VIEW(Bool bA, Bool bC) {
         BitString<and.n> rC <- BitString<and.n>;
         BitString<and.n> rAC = challenger.OTP(bA);
         BitString<and.n> rCA = rAC + rC;
+        BitString<and.n>? sC = None;
         if (!bC) {
             BitString<and.n> r2 <- BitString<and.n>;
             rCA = rCA + r2;
+            sC = r2;
         }
-        Bool b = bA && bC;
-        return [rC, rAC, rCA, b];
+        return [rC, rAC, rCA, sC];
     }
 }
 
