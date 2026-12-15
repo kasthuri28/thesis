@@ -3,14 +3,16 @@ package SimC{
         n: Integer,
         XOR: fn Bits(n), Bits(n) -> Bits(n),
     }
-    oracle SIM(bC: Bool, b: Bool) -> (Bits(n), Bits(n), Bits(n), Bool){
+    oracle SIM(bC: Bool, b: Bool) -> (Bits(n), Bits(n), Bits(n), Maybe(Bits(n))){
         rC <-$ Bits(n) sample-name rC;
         rAC <-$ Bits(n) sample-name rAC; /* uniform: C never sees rA */
         rCA <- XOR(rAC, rC);
+        sC <- None as Bits(n); /* C draws no mask when bC = 1 */
         if not bC{
             s <-$ Bits(n) sample-name rCA;
             rCA <- XOR(rCA, s);
+            sC <- Some(s); /* C's mask s' is part of C's view */
         }
-        return (rC, rAC, rCA, b);
+        return (rC, rAC, rCA, sC);
     }
 }

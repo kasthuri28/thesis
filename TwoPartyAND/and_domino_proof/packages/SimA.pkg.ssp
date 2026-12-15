@@ -4,16 +4,18 @@ package SimA{
         XOR: fn Bits(n), Bits(n) -> Bits(n),
     }
 
-    oracle SIM(bA: Bool, b: Bool) -> (Bits(n), Bits(n), Bool){
+    oracle SIM(bA: Bool, b: Bool) -> (Bits(n), Bits(n), Maybe(Bits(n))){
         rA <-$ Bits(n) sample-name rA; /* r1 */
 
         if bA{
             rAC <- rA;
+            sA <- None as Bits(n);
         } else{
             r <-$ Bits(n) sample-name rAC; /* r2 */
             rAC <- XOR(rA, r);
+            sA <- Some(r);
         }
-        return (rA, rAC, b);
+        return (rA, rAC, sA);
     }
 }
 

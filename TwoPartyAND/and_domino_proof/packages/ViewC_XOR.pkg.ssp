@@ -6,15 +6,17 @@ package ViewC_XOR{
     import oracles{
         OTP(bA: Bool) -> Bits(n),
     }
-    oracle VIEW(bA: Bool, bC: Bool) -> (Bits(n), Bits(n), Bits(n), Bool){
+    oracle VIEW(bA: Bool, bC: Bool) -> (Bits(n), Bits(n), Bits(n), Maybe(Bits(n))){
         rC <-$ Bits(n) sample-name rC;
         rAC <- invoke OTP(bA); /* A's message, computed by the OTP package */
         rCA <- XOR(rAC, rC);
+        sC <- None as Bits(n); /* C draws no mask when bC = 1 */
         if not bC{
             s <-$ Bits(n) sample-name rCA;
             rCA <- XOR(rCA, s);
+            sC <- Some(s); /* C's mask s' is part of C's view */
         }
-        b <- (bA and bC);
-        return (rC, rAC, rCA, b);
+        /* C's output b = bA AND bC is not part of C's view */
+        return (rC, rAC, rCA, sC);
     }
 }

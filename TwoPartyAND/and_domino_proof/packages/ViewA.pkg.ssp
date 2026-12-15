@@ -8,16 +8,18 @@ package ViewA{
     /* bC here is used to compute the function AND */
     /* When each oracle is run the proof is different, two proofs for A and C */
 
-    oracle VIEW(bA: Bool, bC: Bool) -> (Bits(n), Bits(n), Bool){
+    oracle VIEW(bA: Bool, bC: Bool) -> (Bits(n), Bits(n), Maybe(Bits(n))){
         /* Randomness for party A */
         rA <-$ Bits(n) sample-name rA; /* r3 */
         rC <-$ Bits(n) sample-name rC; /* r2 */
 
         if bA{
             rAC <- rA;
+            sA <- None as Bits(n); /* A draws no mask when bA = 1 */
         } else{
             r <-$ Bits(n) sample-name rAC; /* r4 */
             rAC <- XOR(rA,r); /* r1 XOR r4 */
+            sA <- Some(r); /* A's mask s is part of A's view */
         }
 
         rBC <-  XOR(rAC, rC); /* View include the randomness of all parties */
@@ -27,8 +29,7 @@ package ViewA{
             rBC <-  XOR(rAC, r);
         }
 
-        b <- (bA and bC);
-
-        return (rA, rAC, b);
+        /* A's output b = bA AND bC is not part of A's view */
+        return (rA, rAC, sA);
     }
 }
