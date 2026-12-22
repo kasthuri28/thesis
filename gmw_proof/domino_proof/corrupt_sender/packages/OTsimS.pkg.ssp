@@ -1,12 +1,19 @@
 package OTsimS{ /* Abstract OT simulator for a corrupted sender.
-                   It gets only the sender's input s00..s11 */
-    params{
-        n: Integer,
-        otsim_s: fn Bool, Bool, Bool, Bool, Bits(n) -> Bits(n),
+                   It gets only the sender's input (s00, s01, s10, s11) and returns a simulated
+                   sender view (randomness, incoming messages), as SenderSim1out2 in the OT example. */
+    types{
+        SendRnd,
+        SendIncMsg,
+        SimRnd,
     }
 
-    oracle OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> Bits(n){
-        r <-$ Bits(n) sample-name r;
-        return otsim_s(s00, s01, s10, s11, r);
+    params{
+        otsim_s: fn Bool, Bool, Bool, Bool, SimRnd -> (SendRnd, SendIncMsg),
+    }
+
+    oracle OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> (SendRnd, SendIncMsg){
+        r <-$ SimRnd sample-name r;
+        view_s <- otsim_s(s00, s01, s10, s11, r);
+        return view_s;
     }
 }

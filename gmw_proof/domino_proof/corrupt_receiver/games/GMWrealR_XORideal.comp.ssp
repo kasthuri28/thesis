@@ -1,22 +1,33 @@
 composition GMWrealR_XORideal{
-    const n: Integer;
-    const otsim_r: fn Bool, Bool, Bool, Bits(n) -> Bits(n);
+    types{
+        RecvRnd,
+        RecvIncMsg,
+        SimRnd,
+    }
+
+    const otsim_r: fn (Bool, Bool), Bool, SimRnd -> (RecvRnd, RecvIncMsg);
 
     instance view = ViewR_XOR{
-        params{
-            n: n,
+        types{
+            RecvRnd: RecvRnd,
+            RecvIncMsg: RecvIncMsg,
         }
     }
     instance otp = XorIdeal{}
     instance ot = OTidealR{
-        params{
-            n: n,
+        types{
+            RecvRnd: RecvRnd,
+            RecvIncMsg: RecvIncMsg,
         }
     }
     instance otf = OTF{}
     instance otsim = OTsimR{
+        types{
+            RecvRnd: RecvRnd,
+            RecvIncMsg: RecvIncMsg,
+            SimRnd: SimRnd,
+        }
         params{
-            n: n,
             otsim_r: otsim_r,
         }
     }

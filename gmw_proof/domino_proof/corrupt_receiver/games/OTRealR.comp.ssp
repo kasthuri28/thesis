@@ -1,11 +1,20 @@
 composition OTRealR{
-    const n: Integer;
-    const otout: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bool;
-    const otview_r: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
+    types{
+        SendRnd,
+        RecvRnd,
+        RecvIncMsg,
+    }
+
+    const otout: fn Bool, Bool, Bool, Bool, (Bool, Bool), (SendRnd, RecvRnd) -> Bool;
+    const otview_r: fn Bool, Bool, Bool, Bool, (Bool, Bool), (SendRnd, RecvRnd) -> RecvIncMsg;
 
     instance ot = OTrealR{
+        types{
+            SendRnd: SendRnd,
+            RecvRnd: RecvRnd,
+            RecvIncMsg: RecvIncMsg,
+        }
         params{
-            n: n,
             otout: otout,
             otview_r: otview_r,
         }

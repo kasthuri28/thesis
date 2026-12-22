@@ -1,10 +1,19 @@
 composition OTRealS{
-    const n: Integer;
-    const otview_s: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
+    types{
+        SendRnd,
+        RecvRnd,
+        SendIncMsg,
+    }
+
+    const otview_s: fn Bool, Bool, Bool, Bool, (Bool, Bool), (SendRnd, RecvRnd) -> SendIncMsg;
 
     instance ot = OTrealS{
+        types{
+            SendRnd: SendRnd,
+            RecvRnd: RecvRnd,
+            SendIncMsg: SendIncMsg,
+        }
         params{
-            n: n,
             otview_s: otview_s,
         }
     }

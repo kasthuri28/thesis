@@ -1,18 +1,19 @@
 package SimS{
-    params{
-        n: Integer,
+    types{
+        SendRnd,
+        SendIncMsg,
     }
 
     import oracles{
-        OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> Bits(n),
+        OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> (SendRnd, SendIncMsg),
     }
 
     /* Simulator for the corrupted sender S: gets only S's input x (S has no output). */
     oracle SIM(x: Bool) -> (Bool /* x */, Bool /* x2 */, Bool /* y1 */,
                      Bool /* w11 */, Bool /* w31 */, Bool /* w51 */,
-                     Bits(n) /* V1 */,
-                     Bits(n) /* V3 */,
-                     Bits(n) /* V5 */){
+                     (SendRnd, SendIncMsg) /* V1 */,
+                     (SendRnd, SendIncMsg) /* V3 */,
+                     (SendRnd, SendIncMsg) /* V5 */){
         /* Phase 1: input sharing */
         x2 <-$ Bool sample-name x2; /* S, sent to R */
         x1 <- (x xor x2);
@@ -30,12 +31,12 @@ package SimS{
         w21 <- (x1 xor y1);
 
         /* Layer 2 */
-        /* G3: s_ij = w31 ⊕ (w11 ⊕ i)(w21 ⊕ j) */
+        /* G3: s_ij = w31 ⊕ (¬w11 ⊕ i)(w21 ⊕ j), NOT gate on w1: S uses ¬w11 = w11 ⊕ 1 */
         w31 <-$ Bool sample-name w31;
-        v3 <- invoke OTSIM((w31 xor (w11 and w21)),
-                           (w31 xor (w11 and w21) xor w11),
-                           (w31 xor (w11 and w21) xor w21),
-                           (w31 xor (w11 and w21) xor w11 xor w21 xor true));
+        v3 <- invoke OTSIM((w31 xor ((w11 xor true) and w21)),
+                           (w31 xor ((w11 xor true) and w21) xor (w11 xor true)),
+                           (w31 xor ((w11 xor true) and w21) xor w21),
+                           (w31 xor ((w11 xor true) and w21) xor (w11 xor true) xor w21 xor true));
         /* G4: local XOR */
         w41 <- (w11 xor w21);
 

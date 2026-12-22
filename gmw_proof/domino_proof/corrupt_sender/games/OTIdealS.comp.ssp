@@ -1,15 +1,25 @@
 composition OTIdealS{
-    const n: Integer;
-    const otsim_s: fn Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
+    types{
+        SendRnd,
+        SendIncMsg,
+        SimRnd,
+    }
+
+    const otsim_s: fn Bool, Bool, Bool, Bool, SimRnd -> (SendRnd, SendIncMsg);
 
     instance ot = OTidealS{
-        params{
-            n: n,
+        types{
+            SendRnd: SendRnd,
+            SendIncMsg: SendIncMsg,
         }
     }
     instance otsim = OTsimS{
+        types{
+            SendRnd: SendRnd,
+            SendIncMsg: SendIncMsg,
+            SimRnd: SimRnd,
+        }
         params{
-            n: n,
             otsim_s: otsim_s,
         }
     }

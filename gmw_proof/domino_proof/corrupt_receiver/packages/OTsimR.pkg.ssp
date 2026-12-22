@@ -1,12 +1,18 @@
 package OTsimR{ /* Abstract OT simulator for a corrupted receiver.
-                   It gets only the receiver's input (m0, m1) and its output */
-    params{
-        n: Integer,
-        otsim_r: fn Bool, Bool, Bool, Bits(n) -> Bits(n),
+                   It gets only the receiver's input (b0, b1) and its output, and returns a simulated
+                   receiver view (randomness, incoming messages), as ReceiverSim1out2 in the OT example. */
+    types{
+        RecvRnd,
+        RecvIncMsg,
+        SimRnd,
     }
 
-    oracle OTSIM(m0: Bool, m1: Bool, output: Bool) -> Bits(n){
-        r <-$ Bits(n) sample-name r;
-        return otsim_r(m0, m1, output, r);
+    params{
+        otsim_r: fn (Bool, Bool), Bool, SimRnd -> (RecvRnd, RecvIncMsg),
+    }
+
+    oracle OTSIM(b: (Bool, Bool), output: Bool) -> (RecvRnd, RecvIncMsg){
+        r <-$ SimRnd sample-name r;
+        return otsim_r(b, output, r);
     }
 }

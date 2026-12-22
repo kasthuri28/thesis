@@ -1,39 +1,68 @@
 theorem GmwS_OT{
-    /* Abstract OT protocol: sender view (otview_s), abstract OT simulator for a corrupted sender (otsim_s).
+    /* Abstract OT protocol: sender's incoming messages (otview_s), abstract OT simulator for a corrupted sender (otsim_s).
+       As in the 1-out-of-2 OT example, the protocol randomness is (sender randomness, receiver randomness)
+       and the sender's OT view is the tuple (sender randomness, sender's incoming messages).
        The OT is assumed perfectly correct, so the receiver's output is computed in ViewS.
-       Assumption OTSec: the sender's view in the abstract OT protocol is simulatable (corrupted sender). */
-    const n: Integer;
-    const otview_s: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
-    const otsim_s: fn Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
+       Assumption OTSec: the sender's view in the abstract OT protocol is simulatable (corrupted sender).
+       The packages and games use abstract (user-defined) types for the OT sub-protocol:
+       SendRnd / RecvRnd (sender / receiver randomness), SendIncMsg (sender's incoming messages)
+       and SimRnd (simulator randomness). The theorem instantiates them as bit strings of
+       arbitrary (unspecified) lengths, as in Domino's hello-world-type-params example. */
+    const n_sender_rnd: Integer;
+    const n_rec_rnd: Integer;
+    const n_inc: Integer;
+    const n_sim: Integer;
+    const otview_s: fn Bool, Bool, Bool, Bool, (Bool, Bool), (Bits(n_sender_rnd), Bits(n_rec_rnd)) -> Bits(n_inc);
+    const otsim_s: fn Bool, Bool, Bool, Bool, Bits(n_sim) -> (Bits(n_sender_rnd), Bits(n_inc));
 
     instance GMWrealS_OTreal = GMWrealS_OTreal{
+        types{
+            SendRnd: Bits(n_sender_rnd),
+            RecvRnd: Bits(n_rec_rnd),
+            SendIncMsg: Bits(n_inc),
+        }
         params{
-            n: n,
             otview_s: otview_s,
         }
     }
     instance GMWrealS_OTideal = GMWrealS_OTideal{
+        types{
+            SendRnd: Bits(n_sender_rnd),
+            SendIncMsg: Bits(n_inc),
+            SimRnd: Bits(n_sim),
+        }
         params{
-            n: n,
             otsim_s: otsim_s,
         }
     }
     instance GMWidealS_OTsim = GMWidealS_OTsim{
+        types{
+            SendRnd: Bits(n_sender_rnd),
+            SendIncMsg: Bits(n_inc),
+            SimRnd: Bits(n_sim),
+        }
         params{
-            n: n,
             otsim_s: otsim_s,
         }
     }
 
     instance OTRealS = OTRealS{
+        types{
+            SendRnd: Bits(n_sender_rnd),
+            RecvRnd: Bits(n_rec_rnd),
+            SendIncMsg: Bits(n_inc),
+        }
         params{
-            n: n,
             otview_s: otview_s,
         }
     }
     instance OTIdealS = OTIdealS{
+        types{
+            SendRnd: Bits(n_sender_rnd),
+            SendIncMsg: Bits(n_inc),
+            SimRnd: Bits(n_sim),
+        }
         params{
-            n: n,
             otsim_s: otsim_s,
         }
     }

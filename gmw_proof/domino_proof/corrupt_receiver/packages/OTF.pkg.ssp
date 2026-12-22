@@ -1,14 +1,15 @@
 package OTF{
-   oracle OTF(s00: Bool,s01: Bool,s10: Bool,s11: Bool,m0: Bool,m1: Bool) -> Bool{
-        if m0{
-            if m1{
+   oracle OTF(s00: Bool,s01: Bool,s10: Bool,s11: Bool,b: (Bool, Bool)) -> Bool{
+        (b0, b1) <- b;
+        if b0{
+            if b1{
                 return s11;
             } else {
                 return s10;
             }
         }
         else{
-            if m1{
+            if b1{
                 return s01;
             } else {
                 return s00;

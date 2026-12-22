@@ -1,17 +1,18 @@
-package OTidealR{ /* Ideal OT, corrupted receiver: the receiver gets its output from the ideal functionality,
-                     its view is produced by the simulator from its input (m0, m1) and its output only. */
-    params{
-        n: Integer,
+package OTidealR{ 
+    types{
+        RecvRnd,
+        RecvIncMsg,
     }
 
     import oracles{
-        OTF(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> Bool /* ideal OT functionality */,
-        OTSIM(m0: Bool, m1: Bool, output: Bool) -> Bits(n),
+        OTF(s00: Bool, s01: Bool, s10: Bool, s11: Bool, b: (Bool, Bool)) -> Bool /* ideal OT functionality */,
+        OTSIM(b: (Bool, Bool), output: Bool) -> (RecvRnd, RecvIncMsg),
     }
 
-    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (Bool, Bits(n)){
-        output <- invoke OTF(s00, s01, s10, s11, m0, m1);
-        view <- invoke OTSIM(m0, m1, output);
+    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, b: (Bool, Bool)) -> (Bool, (RecvRnd, RecvIncMsg)){
+        output <- invoke OTF(s00, s01, s10, s11, b);
+        /* the view is the receiver's (randomness, incoming messages) tuple, produced by the simulator */
+        view <- invoke OTSIM(b, output);
 
         return (output, view);
     }

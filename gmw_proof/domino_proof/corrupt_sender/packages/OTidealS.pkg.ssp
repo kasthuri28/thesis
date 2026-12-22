@@ -1,14 +1,14 @@
-package OTidealS{ /* Ideal OT, corrupted sender: the sender's view is produced by the simulator
-                     from the sender's input only */
-    params{
-        n: Integer,
+package OTidealS{ 
+    types{
+        SendRnd,
+        SendIncMsg,
     }
 
     import oracles{
-        OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> Bits(n),
+        OTSIM(s00: Bool, s01: Bool, s10: Bool, s11: Bool) -> (SendRnd, SendIncMsg),
     }
 
-    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> Bits(n){
+    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, b: (Bool, Bool)) -> (SendRnd, SendIncMsg){
         view <- invoke OTSIM(s00, s01, s10, s11);
 
         return view;

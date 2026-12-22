@@ -1,23 +1,24 @@
 package ViewS{
-    params{
-        n: Integer,
+    types{
+        SendRnd,
+        SendIncMsg,
     }
 
     import oracles{
-        OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> Bits(n),
+        OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, b: (Bool, Bool)) -> (SendRnd, SendIncMsg),
     }
 
     /* S - OT sender (corrupted), input x, gets no output.
        R - OT receiver, input y, receives the output z.
        Shares: suffix 1 = S's share (←), suffix 2 = R's share (→).
-       OT returns only S's OT view vk. The OT is assumed perfectly correct, so R's OT output
-       is the selected sender message s_{m0 m1} and is computed here directly. */
+       OT returns only S's OT view vk = (randomness, incoming messages). The OT is assumed perfectly correct, so R's OT output
+       is the selected sender message s_{b0 b1} and is computed here directly. */
 
     oracle VIEW(x: Bool, y: Bool) -> (Bool /* x */, Bool /* x2 */, Bool /* y1 */,
                       Bool /* w11 */, Bool /* w31 */, Bool /* w51 */,
-                      Bits(n) /* V1 */,
-                      Bits(n) /* V3 */,
-                      Bits(n) /* V5 */){
+                      (SendRnd, SendIncMsg) /* V1 */,
+                      (SendRnd, SendIncMsg) /* V3 */,
+                      (SendRnd, SendIncMsg) /* V5 */){
         /* Phase 1: input sharing */
         x2 <-$ Bool sample-name x2; /* S, sent to R */
         x1 <- (x xor x2);
@@ -32,7 +33,7 @@ package ViewS{
                         (w11 xor (x1 and y1) xor x1), /* s01 */
                         (w11 xor (x1 and y1) xor y1), /* s10 */
                         (w11 xor (x1 and y1) xor x1 xor y1 xor true), /* s11 */
-                        x2, y2);
+                        (x2, y2));
         /* R's output s_{x2 y2} = w11 ⊕ (x1 ⊕ x2)(y1 ⊕ y2) */
         w12 <- (w11 xor (x and y));
         /* G2: local XOR */
@@ -40,15 +41,15 @@ package ViewS{
         w22 <- (x2 xor y2);
 
         /* Layer 2 */
-        /* G3: AND, (4 1)-OT, s_ij = w31 ⊕ (w11 ⊕ i)(w21 ⊕ j), R passes its shares (w12, w22) as input to the OT */
+        /* G3: AND, (4 1)-OT, s_ij = w31 ⊕ (¬w11 ⊕ i)(w21 ⊕ j) (NOT gate on w1: S uses ¬w11 = w11 ⊕ 1, R keeps w12), R passes its shares (w12, w22) as input to the OT */
         w31 <-$ Bool sample-name w31;
-        v3 <- invoke OT((w31 xor (w11 and w21)),
-                        (w31 xor (w11 and w21) xor w11),
-                        (w31 xor (w11 and w21) xor w21),
-                        (w31 xor (w11 and w21) xor w11 xor w21 xor true),
-                        w12, w22);
-        /* R's output s_{w12 w22} = w31 ⊕ (w11 ⊕ w12)(w21 ⊕ w22) */
-        w32 <- (w31 xor ((w11 xor w12) and (w21 xor w22)));
+        v3 <- invoke OT((w31 xor ((w11 xor true) and w21)),
+                        (w31 xor ((w11 xor true) and w21) xor (w11 xor true)),
+                        (w31 xor ((w11 xor true) and w21) xor w21),
+                        (w31 xor ((w11 xor true) and w21) xor (w11 xor true) xor w21 xor true),
+                        (w12, w22));
+        /* R's output s_{w12 w22} = w31 ⊕ (¬w11 ⊕ w12)(w21 ⊕ w22) */
+        w32 <- (w31 xor (((w11 xor true) xor w12) and (w21 xor w22)));
         /* G4: local XOR */
         w41 <- (w11 xor w21);
         w42 <- (w12 xor w22);
@@ -60,7 +61,7 @@ package ViewS{
                         (w51 xor (w31 and w41) xor w31),
                         (w51 xor (w31 and w41) xor w41),
                         (w51 xor (w31 and w41) xor w31 xor w41 xor true),
-                        w32, w42);
+                        (w32, w42));
         /* R's output s_{w32 w42} = w51 ⊕ (w31 ⊕ w32)(w41 ⊕ w42) */
         w52 <- (w51 xor ((w31 xor w32) and (w41 xor w42)));
 

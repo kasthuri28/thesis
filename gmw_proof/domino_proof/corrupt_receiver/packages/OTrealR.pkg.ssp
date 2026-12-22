@@ -1,16 +1,26 @@
-package OTrealR{ 
-    params{
-        n: Integer,
-        otout: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bool,
-        otview_r: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n),
+package OTrealR{ /* Abstract (semi-honest) OT protocol, corrupted receiver.
+                    As in the 1-out-of-2 OT example (ReceiverView1out2), the protocol randomness is the pair
+                    (rnd_sender, rnd_receiver) of the sender's and the receiver's random tapes, and the receiver's view is
+                    the tuple (rnd_receiver, msgs) of its own randomness and its incoming messages.
+                    SendRnd, RecvRnd and RecvIncMsg are abstract (user-defined) types. */
+    types{
+        SendRnd,
+        RecvRnd,
+        RecvIncMsg,
     }
 
-    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, m0: Bool, m1: Bool) -> (Bool, Bits(n)){
-        r <-$ Bits(n) sample-name r;
+    params{
+        otout: fn Bool, Bool, Bool, Bool, (Bool, Bool), (SendRnd, RecvRnd) -> Bool,
+        otview_r: fn Bool, Bool, Bool, Bool, (Bool, Bool), (SendRnd, RecvRnd) -> RecvIncMsg,
+    }
 
-        output <- otout(s00, s01, s10, s11, m0, m1, r);
-        view <- otview_r(s00, s01, s10, s11, m0, m1, r);
+    oracle OT(s00: Bool, s01: Bool, s10: Bool, s11: Bool, b: (Bool, Bool)) -> (Bool, (RecvRnd, RecvIncMsg)){
+        rnd_sender <-$ SendRnd sample-name rsend;
+        rnd_receiver <-$ RecvRnd sample-name rrecv;
 
-        return (output, view);
+        output <- otout(s00, s01, s10, s11, b, (rnd_sender, rnd_receiver));
+        msgs <- otview_r(s00, s01, s10, s11, b, (rnd_sender, rnd_receiver));
+
+        return (output, (rnd_receiver, msgs));
     }
 }

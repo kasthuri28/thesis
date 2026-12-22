@@ -1,8 +1,8 @@
 package Func{
     /* Ideal functionality: computes the circuit output z on the inputs x and y. */
     oracle FUNC(x: Bool, y: Bool) -> Bool{
-        /* ((𝑥 · 𝑦) · (𝑥 ⊕ 𝑦)) · ((𝑥 · 𝑦) ⊕ (𝑥 ⊕ 𝑦)) */
-        z <- (((x and y) and (x xor y)) and ((x and y) xor (x xor y))) ;
+        /* (¬(x · y) · (x ⊕ y)) · ((x · y) ⊕ (x ⊕ y)) = x ⊕ y, "xor true" is NOT */
+        z <- ((((x and y) xor true) and (x xor y)) and ((x and y) xor (x xor y)));
         return z;
     }
 }

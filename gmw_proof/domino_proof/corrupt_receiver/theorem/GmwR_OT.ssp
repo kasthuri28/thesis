@@ -1,55 +1,87 @@
 theorem GmwR_OT{
+    /* The packages and games use abstract (user-defined) types for the OT sub-protocol:
+       SendRnd / RecvRnd (sender / receiver randomness), RecvIncMsg (receiver's incoming messages)
+       and SimRnd (simulator randomness). The theorem instantiates them as bit strings of
+       arbitrary (unspecified) lengths, as in Domino's hello-world-type-params example. */
+    const n_sender_rnd: Integer;
+    const n_rec_rnd: Integer;
+    const n_inc: Integer;
+    const n_sim: Integer;
 
-    /* Abstract OT protocol: receiver output and receiver view (otout, otview_r),
-       abstract OT simulator for a corrupted receiver (otsim_r).
-       Assumption OTSec: the abstract OT protocol is secure against a corrupted receiver. */
-    const n: Integer;
-    const otout: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bool;
-    const otview_r: fn Bool, Bool, Bool, Bool, Bool, Bool, Bits(n) -> Bits(n);
-    const otsim_r: fn Bool, Bool, Bool, Bits(n) -> Bits(n);
+    const otout: fn Bool, Bool, Bool, Bool, (Bool, Bool), (Bits(n_sender_rnd), Bits(n_rec_rnd)) -> Bool;
+    const otview_r: fn Bool, Bool, Bool, Bool, (Bool, Bool), (Bits(n_sender_rnd), Bits(n_rec_rnd)) -> Bits(n_inc);
+    const otsim_r: fn (Bool, Bool), Bool, Bits(n_sim) -> (Bits(n_rec_rnd), Bits(n_inc));
 
     instance GMWrealR_OTreal = GMWrealR_OTreal{
+        types{
+            SendRnd: Bits(n_sender_rnd),
+            RecvRnd: Bits(n_rec_rnd),
+            RecvIncMsg: Bits(n_inc),
+        }
         params{
-            n: n,
             otout: otout,
             otview_r: otview_r,
         }
     }
     instance GMWrealR_OTideal = GMWrealR_OTideal{
+        types{
+            RecvRnd: Bits(n_rec_rnd),
+            RecvIncMsg: Bits(n_inc),
+            SimRnd: Bits(n_sim),
+        }
         params{
-            n: n,
             otsim_r: otsim_r,
         }
     }
     instance GMWrealR_XORreal = GMWrealR_XORreal{
+        types{
+            RecvRnd: Bits(n_rec_rnd),
+            RecvIncMsg: Bits(n_inc),
+            SimRnd: Bits(n_sim),
+        }
         params{
-            n: n,
             otsim_r: otsim_r,
         }
     }
     instance GMWrealR_XORideal = GMWrealR_XORideal{
+        types{
+            RecvRnd: Bits(n_rec_rnd),
+            RecvIncMsg: Bits(n_inc),
+            SimRnd: Bits(n_sim),
+        }
         params{
-            n: n,
             otsim_r: otsim_r,
         }
     }
     instance GMWidealR_OTsim = GMWidealR_OTsim{
+        types{
+            RecvRnd: Bits(n_rec_rnd),
+            RecvIncMsg: Bits(n_inc),
+            SimRnd: Bits(n_sim),
+        }
         params{
-            n: n,
             otsim_r: otsim_r,
         }
     }
 
     instance OTRealR = OTRealR{
+        types{
+            SendRnd: Bits(n_sender_rnd),
+            RecvRnd: Bits(n_rec_rnd),
+            RecvIncMsg: Bits(n_inc),
+        }
         params{
-            n: n,
             otout: otout,
             otview_r: otview_r,
         }
     }
     instance OTIdealR = OTIdealR{
+        types{
+            RecvRnd: Bits(n_rec_rnd),
+            RecvIncMsg: Bits(n_inc),
+            SimRnd: Bits(n_sim),
+        }
         params{
-            n: n,
             otsim_r: otsim_r,
         }
     }
