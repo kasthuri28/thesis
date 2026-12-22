@@ -4,11 +4,19 @@ package ViewC_XOR{
         XOR: fn Bits(n), Bits(n) -> Bits(n),
     }
     import oracles{
-        OTP(bA: Bool) -> Bits(n),
+        OTP(c: Bits(n)) -> Bits(n),
     }
+    /* C's view as in ViewC, except that A's masked message rA XOR s
+       is replaced by the one-time pad of s */
     oracle VIEW(bA: Bool, bC: Bool) -> (Bits(n), Bits(n), Bits(n), Maybe(Bits(n))){
+        rA <-$ Bits(n) sample-name rA;
         rC <-$ Bits(n) sample-name rC;
-        rAC <- invoke OTP(bA); /* A's message, computed by the OTP package */
+        if bA{
+            rAC <- rA;
+        }else{
+            s <-$ Bits(n) sample-name rACC;
+            rAC <- invoke OTP(s);
+        }
         rCA <- XOR(rAC, rC);
         sC <- None as Bits(n); /* C draws no mask when bC = 1 */
         if not bC{

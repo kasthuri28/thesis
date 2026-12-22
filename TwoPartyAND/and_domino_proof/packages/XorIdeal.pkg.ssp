@@ -2,7 +2,8 @@ package XorIdeal{
     params{
         n: Integer,
     }
-    oracle OTP(bA: Bool) -> Bits(n){
+    /* ideal one-time pad: a fresh uniform string, independent of c */
+    oracle OTP(c: Bits(n)) -> Bits(n){
         k <-$ Bits(n) sample-name k;
         return k;
     }
