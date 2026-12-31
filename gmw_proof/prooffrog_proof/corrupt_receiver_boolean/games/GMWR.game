@@ -1,0 +1,16 @@
+import '../primitives/TwoPartyGMW.primitive';
+
+Game Real(TwoPartyGMW gmw) {
+    [Bool, Bool, Bool, Bool, Bool, Bool, Bool, [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg]] VIEW(Bool x, Bool y) {
+        return gmw.ViewR(x, y);
+    }
+}
+
+Game Ideal(TwoPartyGMW gmw) {
+    [Bool, Bool, Bool, Bool, Bool, Bool, Bool, [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg]] VIEW(Bool x, Bool y) {
+        Bool z = (!(x && y) && (x != y)) && ((x && y) != (x != y));
+        return gmw.SimR(y, z);
+    }
+}
+
+export as GMWR;

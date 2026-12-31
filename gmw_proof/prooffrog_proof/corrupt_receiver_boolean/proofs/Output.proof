@@ -1,0 +1,14 @@
+import '../games/Output.game';
+
+proof:
+
+let:
+
+assume:
+
+theorem:
+    Output();
+
+games:
+    Output().Real against Output().Adversary;
+    Output().Ideal against Output().Adversary;

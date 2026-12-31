@@ -1,0 +1,31 @@
+Game Real() {
+    Bool SHARE_S(Bool k, Bool a, Bool b, Bool m0, Bool m1) {
+        return k;
+    }
+
+    Bool SHARE_R(Bool k, Bool a, Bool b, Bool m0, Bool m1) {
+        Bool out = k != (a && b);
+        if (m0 && m1) {
+            out = (((k != (a && b)) != a) != b) != true;
+        } else if (m0) {
+            out = (k != (a && b)) != b;
+        } else if (m1) {
+            out = (k != (a && b)) != a;
+        }
+        return out;
+    }
+}
+
+Game Ideal() {
+    Bool SHARE_S(Bool k, Bool a, Bool b, Bool m0, Bool m1) {
+        Bool c = (a != m0) && (b != m1);
+        return (k != c) != c;
+    }
+
+    Bool SHARE_R(Bool k, Bool a, Bool b, Bool m0, Bool m1) {
+        Bool c = (a != m0) && (b != m1);
+        return k != c;
+    }
+}
+
+export as AndOT;

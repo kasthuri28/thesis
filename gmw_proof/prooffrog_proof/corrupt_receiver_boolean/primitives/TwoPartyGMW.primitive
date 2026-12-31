@@ -1,0 +1,8 @@
+Primitive TwoPartyGMW(Set RndSpace, Set MsgSpace) {
+    Set RecvRnd = RndSpace;
+    Set RecvIncMsg = MsgSpace;
+
+    [Bool, Bool, Bool, Bool, Bool, Bool, Bool, [RecvRnd, RecvIncMsg], [RecvRnd, RecvIncMsg], [RecvRnd, RecvIncMsg]] ViewR(Bool x, Bool y);
+
+    [Bool, Bool, Bool, Bool, Bool, Bool, Bool, [RecvRnd, RecvIncMsg], [RecvRnd, RecvIncMsg], [RecvRnd, RecvIncMsg]] SimR(Bool y, Bool z);
+}

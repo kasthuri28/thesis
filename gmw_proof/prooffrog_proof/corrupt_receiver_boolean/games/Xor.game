@@ -1,0 +1,17 @@
+Game Real() {
+    Bool OTP(Bool c) {
+        BitString<1> k_bit <- BitString<1>;
+        Bool k = (k_bit == 1^1);
+        return k != c;
+    }
+}
+
+Game Ideal() {
+    Bool OTP(Bool c) {
+        BitString<1> k_bit <- BitString<1>;
+        Bool k = (k_bit == 1^1);
+        return k;
+    }
+}
+
+export as Xor;

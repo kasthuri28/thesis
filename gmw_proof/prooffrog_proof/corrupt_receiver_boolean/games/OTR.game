@@ -1,0 +1,22 @@
+import '../primitives/OT.primitive';
+
+Game Real(OT ot) {
+    [Bool, [ot.RecvRnd, ot.RecvIncMsg]] OT(Bool s00, Bool s01, Bool s10, Bool s11, Bool m0, Bool m1) {
+        return ot.OTreal(s00, s01, s10, s11, m0, m1);
+    }
+}
+Game Ideal(OT ot) {
+    [Bool, [ot.RecvRnd, ot.RecvIncMsg]] OT(Bool s00, Bool s01, Bool s10, Bool s11, Bool m0, Bool m1) {
+        Bool out = s00;
+        if (m0 && m1) {
+            out = s11;
+        } else if (m0) {
+            out = s10;
+        } else if (m1) {
+            out = s01;
+        }
+        return [out, ot.OTSim(m0, m1, out)];
+    }
+}
+
+export as OTR;

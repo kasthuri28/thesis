@@ -1,0 +1,27 @@
+Game Real() {
+    Bool W51(Bool x, Bool y, Bool x2, Bool y1, Bool k1, Bool k3, Bool k5) {
+        Bool x1 = (x != x2);
+        Bool y2 = (y != y1);
+        Bool c1 = (x1 != x2) && (y1 != y2);
+        Bool w11 = k1 != c1;
+        Bool w12 = k1;
+        Bool w21 = (x1 != y1);
+        Bool w22 = (x2 != y2);
+        Bool c3 = ((!w11) != w12) && (w21 != w22);
+        Bool w31 = k3 != c3;
+        Bool w32 = k3;
+        Bool w41 = (w11 != w21);
+        Bool w42 = (w12 != w22);
+        Bool c5 = (w31 != w32) && (w41 != w42);
+        return k5 != c5;
+    }
+}
+
+Game Ideal() {
+    Bool W51(Bool x, Bool y, Bool x2, Bool y1, Bool k1, Bool k3, Bool k5) {
+        Bool z = (!(x && y) && (x != y)) && ((x && y) != (x != y));
+        return z != k5;
+    }
+}
+
+export as Output;

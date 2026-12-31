@@ -1,0 +1,193 @@
+import '../primitives/OT.primitive';
+import '../schemes/GMW.scheme';
+import '../games/GMWR.game';
+import '../games/OTR.game';
+import '../games/AndOT.game';
+import '../games/Xor.game';
+import '../games/Output.game';
+
+Reduction R_OT(OT ot, GMW gmw) compose OTR(ot) against GMWR(gmw).Adversary {
+    [Bool, Bool, Bool, Bool, Bool, Bool, Bool, [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg]] VIEW(Bool x, Bool y) {
+        BitString<1> x2_bit <- BitString<1>;
+        Bool x2 = (x2_bit == 1^1);
+        Bool x1 = (x != x2);
+        BitString<1> y1_bit <- BitString<1>;
+        Bool y1 = (y1_bit == 1^1);
+        Bool y2 = (y != y1);
+
+        BitString<1> w11_bit <- BitString<1>;
+        Bool w11 = (w11_bit == 1^1);
+        [Bool, [ot.RecvRnd, ot.RecvIncMsg]] o1 = challenger.OT(w11 != (x1 && y1),
+                                                   (w11 != (x1 && y1)) != x1,
+                                                   (w11 != (x1 && y1)) != y1,
+                                                   (((w11 != (x1 && y1)) != x1) != y1) != true,
+                                                   x2, y2);
+        Bool w12 = o1[0];
+        [ot.RecvRnd, ot.RecvIncMsg] v1 = o1[1];
+        Bool w21 = (x1 != y1);
+        Bool w22 = (x2 != y2);
+
+        BitString<1> w31_bit <- BitString<1>;
+        Bool w31 = (w31_bit == 1^1);
+        [Bool, [ot.RecvRnd, ot.RecvIncMsg]] o3 = challenger.OT(w31 != ((!w11) && w21),
+                                               (w31 != ((!w11) && w21)) != (!w11),
+                                               (w31 != ((!w11) && w21)) != w21,
+                                               (((w31 != ((!w11) && w21)) != (!w11)) != w21) != true,
+                                               w12, w22);
+        Bool w32 = o3[0];
+        [ot.RecvRnd, ot.RecvIncMsg] v3 = o3[1];
+        Bool w41 = (w11 != w21);
+        Bool w42 = (w12 != w22);
+
+        BitString<1> w51_bit <- BitString<1>;
+        Bool w51 = (w51_bit == 1^1);
+        [Bool, [ot.RecvRnd, ot.RecvIncMsg]] o5 = challenger.OT(w51 != (w31 && w41),
+                                               (w51 != (w31 && w41)) != w31,
+                                               (w51 != (w31 && w41)) != w41,
+                                               (((w51 != (w31 && w41)) != w31) != w41) != true,
+                                               w32, w42);
+        Bool w52 = o5[0];
+        [ot.RecvRnd, ot.RecvIncMsg] v5 = o5[1];
+
+        return [y, y1, x2, w12, w32, w52, w51, v1, v3, v5];
+    }
+}
+
+Reduction R_AND(OT ot, GMW gmw) compose AndOT() against GMWR(gmw).Adversary {
+    [Bool, Bool, Bool, Bool, Bool, Bool, Bool, [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg]] VIEW(Bool x, Bool y) {
+        BitString<1> x2_bit <- BitString<1>;
+        Bool x2 = (x2_bit == 1^1);
+        Bool x1 = (x != x2);
+        BitString<1> y1_bit <- BitString<1>;
+        Bool y1 = (y1_bit == 1^1);
+        Bool y2 = (y != y1);
+
+        BitString<1> k1_bit <- BitString<1>;
+        Bool k1 = (k1_bit == 1^1);
+        Bool w11 = challenger.SHARE_S(k1, x1, y1, x2, y2);
+        Bool w12 = challenger.SHARE_R(k1, x1, y1, x2, y2);
+        [gmw.RecvRnd, gmw.RecvIncMsg] v1 = ot.OTSim(x2, y2, w12);
+        Bool w21 = (x1 != y1);
+        Bool w22 = (x2 != y2);
+
+        BitString<1> k3_bit <- BitString<1>;
+        Bool k3 = (k3_bit == 1^1);
+        Bool w31 = challenger.SHARE_S(k3, !w11, w21, w12, w22);
+        Bool w32 = challenger.SHARE_R(k3, !w11, w21, w12, w22);
+        [gmw.RecvRnd, gmw.RecvIncMsg] v3 = ot.OTSim(w12, w22, w32);
+        Bool w41 = (w11 != w21);
+        Bool w42 = (w12 != w22);
+
+        BitString<1> k5_bit <- BitString<1>;
+        Bool k5 = (k5_bit == 1^1);
+        Bool w51 = challenger.SHARE_S(k5, w31, w41, w32, w42);
+        Bool w52 = challenger.SHARE_R(k5, w31, w41, w32, w42);
+        [gmw.RecvRnd, gmw.RecvIncMsg] v5 = ot.OTSim(w32, w42, w52);
+
+        return [y, y1, x2, w12, w32, w52, w51, v1, v3, v5];
+    }
+}
+
+Reduction R_XOR(OT ot, GMW gmw) compose Xor() against GMWR(gmw).Adversary {
+    [Bool, Bool, Bool, Bool, Bool, Bool, Bool, [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg]] VIEW(Bool x, Bool y) {
+        BitString<1> x2_bit <- BitString<1>;
+        Bool x2 = (x2_bit == 1^1);
+        Bool x1 = (x != x2);
+        BitString<1> y1_bit <- BitString<1>;
+        Bool y1 = (y1_bit == 1^1);
+        Bool y2 = (y != y1);
+
+        Bool c1 = (x1 != x2) && (y1 != y2);
+        Bool p1 = challenger.OTP(c1);
+        Bool w11 = p1 != c1;
+        Bool w12 = p1;
+        [ot.RecvRnd, ot.RecvIncMsg] v1 = ot.OTSim(x2, y2, w12);
+        Bool w21 = (x1 != y1);
+        Bool w22 = (x2 != y2);
+
+        Bool c3 = ((!w11) != w12) && (w21 != w22);
+        Bool p3 = challenger.OTP(c3);
+        Bool w31 = p3 != c3;
+        Bool w32 = p3;
+        [ot.RecvRnd, ot.RecvIncMsg] v3 = ot.OTSim(w12, w22, w32);
+        Bool w41 = (w11 != w21);
+        Bool w42 = (w12 != w22);
+
+        Bool c5 = (w31 != w32) && (w41 != w42);
+        Bool p5 = challenger.OTP(c5);
+        Bool w51 = p5 != c5;
+        Bool w52 = p5;
+        [ot.RecvRnd, ot.RecvIncMsg] v5 = ot.OTSim(w32, w42, w52);
+
+        return [y, y1, x2, w12, w32, w52, w51, v1, v3, v5];
+    }
+}
+
+Reduction R_OUT(OT ot, GMW gmw) compose Output() against GMWR(gmw).Adversary {
+    [Bool, Bool, Bool, Bool, Bool, Bool, Bool, [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg]] VIEW(Bool x, Bool y) {
+        BitString<1> x2_bit <- BitString<1>;
+        Bool x2 = (x2_bit == 1^1);
+        Bool x1 = (x != x2);
+        BitString<1> y1_bit <- BitString<1>;
+        Bool y1 = (y1_bit == 1^1);
+        Bool y2 = (y != y1);
+
+        BitString<1> k1_bit <- BitString<1>;
+        Bool k1 = (k1_bit == 1^1);
+        Bool c1 = (x1 != x2) && (y1 != y2);
+        Bool w11 = k1 != c1;
+        Bool w12 = k1;
+        [ot.RecvRnd, ot.RecvIncMsg] v1 = ot.OTSim(x2, y2, w12);
+        Bool w21 = (x1 != y1);
+        Bool w22 = (x2 != y2);
+
+        BitString<1> k3_bit <- BitString<1>;
+        Bool k3 = (k3_bit == 1^1);
+        Bool c3 = ((!w11) != w12) && (w21 != w22);
+        Bool w31 = k3 != c3;
+        Bool w32 = k3;
+        [ot.RecvRnd, ot.RecvIncMsg] v3 = ot.OTSim(w12, w22, w32);
+        Bool w41 = (w11 != w21);
+        Bool w42 = (w12 != w22);
+
+        BitString<1> k5_bit <- BitString<1>;
+        Bool k5 = (k5_bit == 1^1);
+        Bool w52 = k5;
+        [ot.RecvRnd, ot.RecvIncMsg] v5 = ot.OTSim(w32, w42, w52);
+
+        Bool w51 = challenger.W51(x, y, x2, y1, k1, k3, k5);
+
+        return [y, y1, x2, w12, w32, w52, w51, v1, v3, v5];
+    }
+}
+
+proof:
+
+let:
+    Set RndSpace;
+    Set MsgSpace;
+    OT ot = OT(RndSpace, MsgSpace);
+    GMW gmw = GMW(ot);
+
+assume:
+    OTR(ot);
+    AndOT();
+    Xor();
+
+lemma:
+    Output() by 'Output.proof';
+
+theorem:
+    GMWR(gmw);
+
+games:
+    GMWR(gmw).Real against GMWR(gmw).Adversary;
+    OTR(ot).Real compose R_OT(ot, gmw) against GMWR(gmw).Adversary;
+    OTR(ot).Ideal compose R_OT(ot, gmw) against GMWR(gmw).Adversary;
+    AndOT().Real compose R_AND(ot, gmw) against GMWR(gmw).Adversary;
+    AndOT().Ideal compose R_AND(ot, gmw) against GMWR(gmw).Adversary;
+    Xor().Real compose R_XOR(ot, gmw) against GMWR(gmw).Adversary;
+    Xor().Ideal compose R_XOR(ot, gmw) against GMWR(gmw).Adversary;
+    Output().Real compose R_OUT(ot, gmw) against GMWR(gmw).Adversary;
+    Output().Ideal compose R_OUT(ot, gmw) against GMWR(gmw).Adversary;
+    GMWR(gmw).Ideal against GMWR(gmw).Adversary;

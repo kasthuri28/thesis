@@ -1,0 +1,75 @@
+import '../primitives/OT.primitive';
+import '../primitives/TwoPartyGMW.primitive';
+
+Scheme GMW(OT ot) extends TwoPartyGMW {
+    Set RecvRnd = ot.RecvRnd;
+    Set RecvIncMsg = ot.RecvIncMsg;
+
+    [Bool, Bool, Bool, Bool, Bool, Bool, Bool, [RecvRnd, RecvIncMsg], [RecvRnd, RecvIncMsg], [RecvRnd, RecvIncMsg]] ViewR(Bool x, Bool y) {
+        BitString<1> x2_bit <- BitString<1>;
+        Bool x2 = (x2_bit == 1^1);
+        Bool x1 = (x != x2);
+        BitString<1> y1_bit <- BitString<1>;
+        Bool y1 = (y1_bit == 1^1);
+        Bool y2 = (y != y1);
+
+        BitString<1> w11_bit <- BitString<1>;
+        Bool w11 = (w11_bit == 1^1);
+        [Bool, [RecvRnd, RecvIncMsg]] o1 = ot.OTreal(w11 != (x1 && y1),
+                                            (w11 != (x1 && y1)) != x1,
+                                            (w11 != (x1 && y1)) != y1,
+                                            (((w11 != (x1 && y1)) != x1) != y1) != true,
+                                            x2, y2);
+        Bool w12 = o1[0];
+        Bool w21 = (x1 != y1);
+        Bool w22 = (x2 != y2);
+
+        BitString<1> w31_bit <- BitString<1>;
+        Bool w31 = (w31_bit == 1^1);
+        [Bool, [RecvRnd, RecvIncMsg]] o3 = ot.OTreal(w31 != ((!w11) && w21),
+                                            (w31 != ((!w11) && w21)) != (!w11),
+                                            (w31 != ((!w11) && w21)) != w21,
+                                            (((w31 != ((!w11) && w21)) != (!w11)) != w21) != true,
+                                            w12, w22);
+        Bool w32 = o3[0];
+        Bool w41 = (w11 != w21);
+        Bool w42 = (w12 != w22);
+
+        BitString<1> w51_bit <- BitString<1>;
+        Bool w51 = (w51_bit == 1^1);
+        [Bool, [RecvRnd, RecvIncMsg]] o5 = ot.OTreal(w51 != (w31 && w41),
+                                            (w51 != (w31 && w41)) != w31,
+                                            (w51 != (w31 && w41)) != w41,
+                                            (((w51 != (w31 && w41)) != w31) != w41) != true,
+                                            w32, w42);
+        Bool w52 = o5[0];
+
+        return [y, y1, x2, w12, w32, w52, w51, o1[1], o3[1], o5[1]];
+    }
+
+    [Bool, Bool, Bool, Bool, Bool, Bool, Bool, [RecvRnd, RecvIncMsg], [RecvRnd, RecvIncMsg], [RecvRnd, RecvIncMsg]] SimR(Bool y, Bool z) {
+        BitString<1> y1_bit <- BitString<1>;
+        Bool y1 = (y1_bit == 1^1);
+        Bool y2 = (y != y1);
+        BitString<1> x2_bit <- BitString<1>;
+        Bool x2 = (x2_bit == 1^1);
+
+        BitString<1> w12_bit <- BitString<1>;
+        Bool w12 = (w12_bit == 1^1);
+        [RecvRnd, RecvIncMsg] v1 = ot.OTSim(x2, y2, w12);
+        Bool w22 = (x2 != y2);
+
+        BitString<1> w32_bit <- BitString<1>;
+        Bool w32 = (w32_bit == 1^1);
+        [RecvRnd, RecvIncMsg] v3 = ot.OTSim(w12, w22, w32);
+        Bool w42 = (w12 != w22);
+
+        BitString<1> w52_bit <- BitString<1>;
+        Bool w52 = (w52_bit == 1^1);
+        [RecvRnd, RecvIncMsg] v5 = ot.OTSim(w32, w42, w52);
+
+        Bool w51 = (z != w52);
+
+        return [y, y1, x2, w12, w32, w52, w51, v1, v3, v5];
+    }
+}
