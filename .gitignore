@@ -34,3 +34,6 @@ ProofFrog/
 
 # domino files
 domino_src/
+
+#python
+fix_latex.py
