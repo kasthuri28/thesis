@@ -1,0 +1,23 @@
+import '../primitives/OT.primitive';
+
+Game Real(OT ot) {
+    [BitString<1>, [ot.RecvRnd, ot.RecvIncMsg]] OT(BitString<1> s00, BitString<1> s01, BitString<1> s10, BitString<1> s11, BitString<1> m0, BitString<1> m1) {
+        return ot.OTreal(s00, s01, s10, s11, m0, m1);
+    }
+}
+
+Game Ideal(OT ot) {
+    [BitString<1>, [ot.RecvRnd, ot.RecvIncMsg]] OT(BitString<1> s00, BitString<1> s01, BitString<1> s10, BitString<1> s11, BitString<1> m0, BitString<1> m1) {
+        BitString<1> out = s00;
+        if (m0 == 1^1 && m1 == 1^1) {
+            out = s11;
+        } else if (m0 == 1^1) {
+            out = s10;
+        } else if (m1 == 1^1) {
+            out = s01;
+        }
+        return [out, ot.OTSim(m0, m1, out)];
+    }
+}
+
+export as OTR;

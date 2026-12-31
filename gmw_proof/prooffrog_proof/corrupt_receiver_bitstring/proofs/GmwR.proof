@@ -1,0 +1,106 @@
+import '../primitives/OT.primitive';
+import '../schemes/GMW.scheme';
+import '../games/GMWR.game';
+import '../games/OTR.game';
+import '../games/AndOT.game';
+
+Reduction R_OT(OT ot, GMW gmw) compose OTR(ot) against GMWR(gmw).Adversary {
+    [BitString<1>, BitString<1>, BitString<1>, BitString<1>, BitString<1>, BitString<1>, BitString<1>, [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg]] VIEW(BitString<1> x, BitString<1> y) {
+        BitString<1> x2 <- BitString<1>;
+        BitString<1> x1 = x + x2;
+        BitString<1> y1 <- BitString<1>;
+        BitString<1> y2 = y + y1;
+
+        BitString<1> w11 <- BitString<1>;
+        BitString<1> t1 = 0^1;
+        if (x1 == 1^1 && y1 == 1^1) {
+            t1 = 1^1;
+        }
+        BitString<1> s1 = w11 + t1;
+        [BitString<1>, [gmw.RecvRnd, gmw.RecvIncMsg]] o1 = challenger.OT(s1, s1 + x1, s1 + y1, ((s1 + x1) + y1) + 1^1, x2, y2);
+        BitString<1> w12 = o1[0];
+        [gmw.RecvRnd, gmw.RecvIncMsg] v1 = o1[1];
+        BitString<1> w21 = x1 + y1;
+        BitString<1> w22 = x2 + y2;
+
+        BitString<1> w31 <- BitString<1>;
+        BitString<1> t3 = 0^1;
+        if ((w11 + 1^1) == 1^1 && w21 == 1^1) {
+            t3 = 1^1;
+        }
+        BitString<1> s3 = w31 + t3;
+        [BitString<1>, [gmw.RecvRnd, gmw.RecvIncMsg]] o3 = challenger.OT(s3, s3 + (w11 + 1^1), s3 + w21, ((s3 + (w11 + 1^1)) + w21) + 1^1, w12, w22);
+        BitString<1> w32 = o3[0];
+        [gmw.RecvRnd, gmw.RecvIncMsg] v3 = o3[1];
+        BitString<1> w41 = w11 + w21;
+        BitString<1> w42 = w12 + w22;
+
+        BitString<1> w51 <- BitString<1>;
+        BitString<1> t5 = 0^1;
+        if (w31 == 1^1 && w41 == 1^1) {
+            t5 = 1^1;
+        }
+        BitString<1> s5 = w51 + t5;
+        [BitString<1>, [gmw.RecvRnd, gmw.RecvIncMsg]] o5 = challenger.OT(s5, s5 + w31, s5 + w41, ((s5 + w31) + w41) + 1^1, w32, w42);
+        BitString<1> w52 = o5[0];
+        [gmw.RecvRnd, gmw.RecvIncMsg] v5 = o5[1];
+
+        return [y, y1, x2, w12, w32, w52, w51, v1, v3, v5];
+    }
+}
+
+Reduction R_AND(OT ot, GMW gmw) compose AndOT() against GMWR(gmw).Adversary {
+    [BitString<1>, BitString<1>, BitString<1>, BitString<1>, BitString<1>, BitString<1>, BitString<1>, [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg], [gmw.RecvRnd, gmw.RecvIncMsg]] VIEW(BitString<1> x, BitString<1> y) {
+        BitString<1> x2 <- BitString<1>;
+        BitString<1> x1 = x + x2;
+        BitString<1> y1 <- BitString<1>;
+        BitString<1> y2 = y + y1;
+
+        BitString<1> k1 <- BitString<1>;
+        [BitString<1>, BitString<1>] g1 = challenger.GATE(k1, x1, y1, x2, y2);
+        BitString<1> w11 = g1[0];
+        BitString<1> w12 = g1[1];
+        [gmw.RecvRnd, gmw.RecvIncMsg] v1 = ot.OTSim(x2, y2, w12);
+        BitString<1> w21 = x1 + y1;
+        BitString<1> w22 = x2 + y2;
+
+        BitString<1> k3 <- BitString<1>;
+        [BitString<1>, BitString<1>] g3 = challenger.GATE(k3, (w11 + 1^1), w21, w12, w22);
+        BitString<1> w31 = g3[0];
+        BitString<1> w32 = g3[1];
+        [gmw.RecvRnd, gmw.RecvIncMsg] v3 = ot.OTSim(w12, w22, w32);
+        BitString<1> w41 = w11 + w21;
+        BitString<1> w42 = w12 + w22;
+
+        BitString<1> k5 <- BitString<1>;
+        [BitString<1>, BitString<1>] g5 = challenger.GATE(k5, w31, w41, w32, w42);
+        BitString<1> w51 = g5[0];
+        BitString<1> w52 = g5[1];
+        [gmw.RecvRnd, gmw.RecvIncMsg] v5 = ot.OTSim(w32, w42, w52);
+
+        return [y, y1, x2, w12, w32, w52, w51, v1, v3, v5];
+    }
+}
+
+proof:
+
+let:
+    Set RndSpace;
+    Set MsgSpace;
+    OT ot = OT(RndSpace, MsgSpace);
+    GMW gmw = GMW(ot);
+
+assume:
+    OTR(ot);
+    AndOT();
+
+theorem:
+    GMWR(gmw);
+
+games:
+    GMWR(gmw).Real against GMWR(gmw).Adversary;
+    OTR(ot).Real compose R_OT(ot, gmw) against GMWR(gmw).Adversary;
+    OTR(ot).Ideal compose R_OT(ot, gmw) against GMWR(gmw).Adversary;
+    AndOT().Real compose R_AND(ot, gmw) against GMWR(gmw).Adversary;
+    AndOT().Ideal compose R_AND(ot, gmw) against GMWR(gmw).Adversary;
+    GMWR(gmw).Ideal against GMWR(gmw).Adversary;

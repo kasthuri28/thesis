@@ -1,0 +1,8 @@
+Primitive OT(Set RndSpace, Set MsgSpace) {
+    Set RecvRnd = RndSpace;
+    Set RecvIncMsg = MsgSpace;
+
+    [BitString<1>, [RecvRnd, RecvIncMsg]] OTreal(BitString<1> s00, BitString<1> s01, BitString<1> s10, BitString<1> s11, BitString<1> m0, BitString<1> m1);
+
+    [RecvRnd, RecvIncMsg] OTSim(BitString<1> m0, BitString<1> m1, BitString<1> out);
+}

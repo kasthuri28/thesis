@@ -1,0 +1,71 @@
+import '../primitives/OT.primitive';
+import '../primitives/TwoPartyGMW.primitive';
+
+Scheme GMW(OT ot) extends TwoPartyGMW {
+    Set RecvRnd = ot.RecvRnd;
+    Set RecvIncMsg = ot.RecvIncMsg;
+
+    [BitString<1>, BitString<1>, BitString<1>, BitString<1>, BitString<1>, BitString<1>, BitString<1>, [RecvRnd, RecvIncMsg], [RecvRnd, RecvIncMsg], [RecvRnd, RecvIncMsg]] ViewR(BitString<1> x, BitString<1> y) {
+        BitString<1> x2 <- BitString<1>;
+        BitString<1> x1 = x + x2;
+        BitString<1> y1 <- BitString<1>;
+        BitString<1> y2 = y + y1;
+
+        BitString<1> w11 <- BitString<1>;
+        BitString<1> t1 = 0^1;
+        if (x1 == 1^1 && y1 == 1^1) {
+            t1 = 1^1;
+        }
+        BitString<1> s1 = w11 + t1;
+        [BitString<1>, [RecvRnd, RecvIncMsg]] o1 = ot.OTreal(s1, s1 + x1, s1 + y1, ((s1 + x1) + y1) + 1^1, x2, y2);
+        BitString<1> w12 = o1[0];
+        [RecvRnd, RecvIncMsg] v1 = o1[1];
+        BitString<1> w21 = x1 + y1;
+        BitString<1> w22 = x2 + y2;
+
+        BitString<1> w31 <- BitString<1>;
+        BitString<1> t3 = 0^1;
+        if ((w11 + 1^1) == 1^1 && w21 == 1^1) {
+            t3 = 1^1;
+        }
+        BitString<1> s3 = w31 + t3;
+        [BitString<1>, [RecvRnd, RecvIncMsg]] o3 = ot.OTreal(s3, s3 + (w11 + 1^1), s3 + w21, ((s3 + (w11 + 1^1)) + w21) + 1^1, w12, w22);
+        BitString<1> w32 = o3[0];
+        [RecvRnd, RecvIncMsg] v3 = o3[1];
+        BitString<1> w41 = w11 + w21;
+        BitString<1> w42 = w12 + w22;
+
+        BitString<1> w51 <- BitString<1>;
+        BitString<1> t5 = 0^1;
+        if (w31 == 1^1 && w41 == 1^1) {
+            t5 = 1^1;
+        }
+        BitString<1> s5 = w51 + t5;
+        [BitString<1>, [RecvRnd, RecvIncMsg]] o5 = ot.OTreal(s5, s5 + w31, s5 + w41, ((s5 + w31) + w41) + 1^1, w32, w42);
+        BitString<1> w52 = o5[0];
+        [RecvRnd, RecvIncMsg] v5 = o5[1];
+
+        return [y, y1, x2, w12, w32, w52, w51, v1, v3, v5];
+    }
+
+    [BitString<1>, BitString<1>, BitString<1>, BitString<1>, BitString<1>, BitString<1>, BitString<1>, [RecvRnd, RecvIncMsg], [RecvRnd, RecvIncMsg], [RecvRnd, RecvIncMsg]] SimR(BitString<1> y, BitString<1> z) {
+        BitString<1> y1 <- BitString<1>;
+        BitString<1> y2 = y + y1;
+        BitString<1> x2 <- BitString<1>;
+
+        BitString<1> w12 <- BitString<1>;
+        [RecvRnd, RecvIncMsg] v1 = ot.OTSim(x2, y2, w12);
+        BitString<1> w22 = x2 + y2;
+
+        BitString<1> w32 <- BitString<1>;
+        [RecvRnd, RecvIncMsg] v3 = ot.OTSim(w12, w22, w32);
+        BitString<1> w42 = w12 + w22;
+
+        BitString<1> w52 <- BitString<1>;
+        [RecvRnd, RecvIncMsg] v5 = ot.OTSim(w32, w42, w52);
+
+        BitString<1> w51 = z + w52;
+
+        return [y, y1, x2, w12, w32, w52, w51, v1, v3, v5];
+    }
+}
