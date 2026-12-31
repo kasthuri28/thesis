@@ -1,17 +1,13 @@
-// OTSec (Domino: OTRealS ~ OTIdealS):
-
 import '../primitives/OT.primitive';
 
-// Domino: OTrealS
 Game Real(OT ot) {
-    BitString<ot.n> OT(Bool s00, Bool s01, Bool s10, Bool s11, Bool m0, Bool m1) {
+    [ot.SendRnd, ot.SendIncMsg] OT(Bool s00, Bool s01, Bool s10, Bool s11, Bool m0, Bool m1) {
         return ot.ViewS(s00, s01, s10, s11, m0, m1);
     }
 }
 
-// Domino: OTidealS + OTsimS (R's input (m0, m1) is ignored)
 Game Ideal(OT ot) {
-    BitString<ot.n> OT(Bool s00, Bool s01, Bool s10, Bool s11, Bool m0, Bool m1) {
+    [ot.SendRnd, ot.SendIncMsg] OT(Bool s00, Bool s01, Bool s10, Bool s11, Bool m0, Bool m1) {
         return ot.SimS(s00, s01, s10, s11);
     }
 }

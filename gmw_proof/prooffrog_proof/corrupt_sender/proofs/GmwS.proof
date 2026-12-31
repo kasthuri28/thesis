@@ -1,19 +1,10 @@
-// GMW is secure against a corrupted sender S (Domino: theorem GmwS_OT).
-//   GMWrealS_OTreal  ~ GMWrealS_OTideal  (reduction, assumption OTSec)
-//   GMWrealS_OTideal = GMWidealS_OTsim   (equivalence)
-// Domino needs a randomness mapping (x2, y1, w11, w31, w51 and the three otsim r's) and the
-// invariant bit.x = bit.x, bit.y = bit.y; ProofFrog finds both by canonicalizing the games.
-// AND is &&, XOR is !=. Each uniform bit is sampled as a BitString<1> and converted
-// to a Bool: Bool x2 = (x2_bit == 1^1) (Domino: x2 <-$ Bool).
-
 import '../primitives/OT.primitive';
 import '../schemes/GMW.scheme';
 import '../games/GMWS.game';
 import '../games/OTS.game';
 
-// ViewS, with the OT oracle played by the challenger (OTRealS / OTIdealS).
 Reduction R_OT(OT ot, GMW gmw) compose OTS(ot) against GMWS(gmw).Adversary {
-    [Bool, Bool, Bool, Bool, Bool, Bool, BitString<gmw.n>, BitString<gmw.n>, BitString<gmw.n>] VIEW(Bool x, Bool y) {
+    [Bool, Bool, Bool, Bool, Bool, Bool, [gmw.SendRnd, gmw.SendIncMsg], [gmw.SendRnd, gmw.SendIncMsg], [gmw.SendRnd, gmw.SendIncMsg]] VIEW(Bool x, Bool y) {
         BitString<1> x2_bit <- BitString<1>;
         Bool x2 = (x2_bit == 1^1);
         Bool x1 = (x != x2);
@@ -24,7 +15,7 @@ Reduction R_OT(OT ot, GMW gmw) compose OTS(ot) against GMWS(gmw).Adversary {
         BitString<1> w11_bit <- BitString<1>;
         Bool w11 = (w11_bit == 1^1);
 
-        BitString<ot.n> v1 = challenger.OT(w11 != (x1 && y1),
+        [ot.SendRnd, ot.SendIncMsg] v1 = challenger.OT(w11 != (x1 && y1),
                                            (w11 != (x1 && y1)) != x1,
                                            (w11 != (x1 && y1)) != y1,
                                            (((w11 != (x1 && y1)) != x1) != y1) != true,
@@ -37,12 +28,12 @@ Reduction R_OT(OT ot, GMW gmw) compose OTS(ot) against GMWS(gmw).Adversary {
         BitString<1> w31_bit <- BitString<1>;
         Bool w31 = (w31_bit == 1^1);
 
-        BitString<ot.n> v3 = challenger.OT(w31 != (w11 && w21),
-                                           (w31 != (w11 && w21)) != w11,
-                                           (w31 != (w11 && w21)) != w21,
-                                           (((w31 != (w11 && w21)) != w11) != w21) != true,
+        [ot.SendRnd, ot.SendIncMsg] v3 = challenger.OT(w31 != ((!w11) && w21),
+                                           (w31 != ((!w11) && w21)) != (!w11),
+                                           (w31 != ((!w11) && w21)) != w21,
+                                           (((w31 != ((!w11) && w21)) != (!w11)) != w21) != true,
                                            w12, w22);
-        Bool w32 = (w31 != ((w11 != w12) && (w21 != w22)));
+        Bool w32 = (w31 != (((!w11) != w12) && (w21 != w22)));
 
         Bool w41 = (w11 != w21);
         Bool w42 = (w12 != w22);
@@ -50,7 +41,7 @@ Reduction R_OT(OT ot, GMW gmw) compose OTS(ot) against GMWS(gmw).Adversary {
         BitString<1> w51_bit <- BitString<1>;
         Bool w51 = (w51_bit == 1^1);
 
-        BitString<ot.n> v5 = challenger.OT(w51 != (w31 && w41),
+        [ot.SendRnd, ot.SendIncMsg] v5 = challenger.OT(w51 != (w31 && w41),
                                            (w51 != (w31 && w41)) != w31,
                                            (w51 != (w31 && w41)) != w41,
                                            (((w51 != (w31 && w41)) != w31) != w41) != true,
@@ -65,8 +56,9 @@ Reduction R_OT(OT ot, GMW gmw) compose OTS(ot) against GMWS(gmw).Adversary {
 proof:
 
 let:
-    Int n;
-    OT ot = OT(n);
+    Set RndSpace;
+    Set MsgSpace;
+    OT ot = OT(RndSpace, MsgSpace);
     GMW gmw = GMW(ot);
 
 assume:
@@ -76,7 +68,7 @@ theorem:
     GMWS(gmw);
 
 games:
-    GMWS(gmw).Real against GMWS(gmw).Adversary;                       // GMWrealS_OTreal
-    OTS(ot).Real compose R_OT(ot, gmw) against GMWS(gmw).Adversary;   // GMWrealS_OTreal
-    OTS(ot).Ideal compose R_OT(ot, gmw) against GMWS(gmw).Adversary;  // GMWrealS_OTideal (OTSec)
-    GMWS(gmw).Ideal against GMWS(gmw).Adversary;                      // GMWidealS_OTsim
+    GMWS(gmw).Real against GMWS(gmw).Adversary;
+    OTS(ot).Real compose R_OT(ot, gmw) against GMWS(gmw).Adversary;
+    OTS(ot).Ideal compose R_OT(ot, gmw) against GMWS(gmw).Adversary;
+    GMWS(gmw).Ideal against GMWS(gmw).Adversary;

@@ -1,102 +1,80 @@
-// GMW for f(x, y) = ((x & y) & (x + y)) & ((x & y) + (x + y)), corrupted sender S.
-// AND is &&, XOR is !=. Each uniform bit is sampled as a BitString<1> and converted
-// to a Bool: Bool x2 = (x2_bit == 1^1) (Domino: x2 <-$ Bool).
-
 import '../primitives/OT.primitive';
 import '../primitives/TwoPartyGMW.primitive';
 
 Scheme GMW(OT ot) extends TwoPartyGMW {
-    Int n = ot.n;
+    Set SendRnd = ot.SendRnd;
+    Set SendIncMsg = ot.SendIncMsg;
 
-    // Domino: ViewS (with OTrealS)
-    [Bool, Bool, Bool, Bool, Bool, Bool, BitString<n>, BitString<n>, BitString<n>] ViewS(Bool x, Bool y) {
-        // Phase 1: input sharing
-        BitString<1> x2_bit <- BitString<1>; // S -> R
+    [Bool, Bool, Bool, Bool, Bool, Bool, [SendRnd, SendIncMsg], [SendRnd, SendIncMsg], [SendRnd, SendIncMsg]] ViewS(Bool x, Bool y) {
+        BitString<1> x2_bit <- BitString<1>;
         Bool x2 = (x2_bit == 1^1);
         Bool x1 = (x != x2);
-        BitString<1> y1_bit <- BitString<1>; // R -> S
+        BitString<1> y1_bit <- BitString<1>;
         Bool y1 = (y1_bit == 1^1);
         Bool y2 = (y != y1);
 
-        // Layer 1
-        // G1: OT on s_ij = w11 + (x1 + i)(y1 + j), R chooses (x2, y2)
         BitString<1> w11_bit <- BitString<1>;
         Bool w11 = (w11_bit == 1^1);
-        BitString<n> v1 = ot.ViewS(w11 != (x1 && y1),
+        [SendRnd, SendIncMsg] v1 = ot.ViewS(w11 != (x1 && y1),
                                    (w11 != (x1 && y1)) != x1,
                                    (w11 != (x1 && y1)) != y1,
                                    (((w11 != (x1 && y1)) != x1) != y1) != true,
                                    x2, y2);
-        // R's output s_{x2 y2} = w11 + (x1 + x2)(y1 + y2)
         Bool w12 = (w11 != (x && y));
-        // G2: local XOR
         Bool w21 = (x1 != y1);
         Bool w22 = (x2 != y2);
 
-        // Layer 2
-        // G3: OT on s_ij = w31 + (w11 + i)(w21 + j), R chooses (w12, w22)
         BitString<1> w31_bit <- BitString<1>;
         Bool w31 = (w31_bit == 1^1);
-        BitString<n> v3 = ot.ViewS(w31 != (w11 && w21),
-                                   (w31 != (w11 && w21)) != w11,
-                                   (w31 != (w11 && w21)) != w21,
-                                   (((w31 != (w11 && w21)) != w11) != w21) != true,
+        [SendRnd, SendIncMsg] v3 = ot.ViewS(w31 != ((!w11) && w21),
+                                   (w31 != ((!w11) && w21)) != (!w11),
+                                   (w31 != ((!w11) && w21)) != w21,
+                                   (((w31 != ((!w11) && w21)) != (!w11)) != w21) != true,
                                    w12, w22);
-        // R's output s_{w12 w22} = w31 + (w11 + w12)(w21 + w22)
-        Bool w32 = (w31 != ((w11 != w12) && (w21 != w22)));
-        // G4: local XOR
+        Bool w32 = (w31 != (((!w11) != w12) && (w21 != w22)));
         Bool w41 = (w11 != w21);
         Bool w42 = (w12 != w22);
 
-        // Layer 3
-        // G5: OT on s_ij = w51 + (w31 + i)(w41 + j), R chooses (w32, w42)
         BitString<1> w51_bit <- BitString<1>;
         Bool w51 = (w51_bit == 1^1);
-        BitString<n> v5 = ot.ViewS(w51 != (w31 && w41),
+        [SendRnd, SendIncMsg] v5 = ot.ViewS(w51 != (w31 && w41),
                                    (w51 != (w31 && w41)) != w31,
                                    (w51 != (w31 && w41)) != w41,
                                    (((w51 != (w31 && w41)) != w31) != w41) != true,
                                    w32, w42);
-        // R's output s_{w32 w42} = w51 + (w31 + w32)(w41 + w42)
         Bool w52 = (w51 != ((w31 != w32) && (w41 != w42)));
 
-        // Phase 3: S sends w51 to R, R gets z = w52 + w51 (S receives nothing)
         Bool z = (w52 != w51);
 
         return [x, x2, y1, w11, w31, w51, v1, v3, v5];
     }
 
-    // Domino: SimS (with OTsimS), gets only S's input x
-    [Bool, Bool, Bool, Bool, Bool, Bool, BitString<n>, BitString<n>, BitString<n>] SimS(Bool x) {
-        // Phase 1: input sharing
-        BitString<1> x2_bit <- BitString<1>; // S, sent to R
+    [Bool, Bool, Bool, Bool, Bool, Bool, [SendRnd, SendIncMsg], [SendRnd, SendIncMsg], [SendRnd, SendIncMsg]] SimS(Bool x) {
+        BitString<1> x2_bit <- BitString<1>;
         Bool x2 = (x2_bit == 1^1);
         Bool x1 = (x != x2);
-        BitString<1> y1_bit <- BitString<1>; // R, sent to S
+        BitString<1> y1_bit <- BitString<1>;
         Bool y1 = (y1_bit == 1^1);
 
-        // Layer 1
         BitString<1> w11_bit <- BitString<1>;
         Bool w11 = (w11_bit == 1^1);
-        BitString<n> v1 = ot.SimS(w11 != (x1 && y1),
+        [SendRnd, SendIncMsg] v1 = ot.SimS(w11 != (x1 && y1),
                                   (w11 != (x1 && y1)) != x1,
                                   (w11 != (x1 && y1)) != y1,
                                   (((w11 != (x1 && y1)) != x1) != y1) != true);
         Bool w21 = (x1 != y1);
 
-        // Layer 2
         BitString<1> w31_bit <- BitString<1>;
         Bool w31 = (w31_bit == 1^1);
-        BitString<n> v3 = ot.SimS(w31 != (w11 && w21),
-                                  (w31 != (w11 && w21)) != w11,
-                                  (w31 != (w11 && w21)) != w21,
-                                  (((w31 != (w11 && w21)) != w11) != w21) != true);
+        [SendRnd, SendIncMsg] v3 = ot.SimS(w31 != ((!w11) && w21),
+                                  (w31 != ((!w11) && w21)) != (!w11),
+                                  (w31 != ((!w11) && w21)) != w21,
+                                  (((w31 != ((!w11) && w21)) != (!w11)) != w21) != true);
         Bool w41 = (w11 != w21);
 
-        // Layer 3
         BitString<1> w51_bit <- BitString<1>;
         Bool w51 = (w51_bit == 1^1);
-        BitString<n> v5 = ot.SimS(w51 != (w31 && w41),
+        [SendRnd, SendIncMsg] v5 = ot.SimS(w51 != (w31 && w41),
                                   (w51 != (w31 && w41)) != w31,
                                   (w51 != (w31 && w41)) != w41,
                                   (((w51 != (w31 && w41)) != w31) != w41) != true);
